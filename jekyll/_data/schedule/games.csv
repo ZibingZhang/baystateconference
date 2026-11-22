@@ -287,8 +287,6 @@ school_year,sport,gender,level,date,time,team_1,team_2,home_team,location,winner
 2026-2027,Basketball,Boys,JV,2026-12-28,10:30,Abington High School,Weymouth High School,Abington High School,Abington High School Gym,,,N
 2026-2027,Basketball,Boys,JV,2026-12-28,10:30,Newton North High School,Waltham High School,Waltham High School,Waltham HS Main Gym,,,N
 2026-2027,Basketball,Boys,JV,2026-12-28,12:00,Catholic Memorial Middle/High School,Walpole High School,Walpole High School,Walpole High School Fieldhouse,,,L
-2026-2027,Basketball,Boys,JV,2026-12-28,15:00,Algonquin Regional High School - JV2,Needham High School,Algonquin Regional High School - JV2,Algonquin Regional High School Gym A,,,L
-2026-2027,Basketball,Boys,JV,2026-12-28,16:30,Algonquin Regional High School - JV1,Needham High School,Algonquin Regional High School - JV1,Algonquin Regional High School Gym A,,,L
 2026-2027,Basketball,Boys,JV,2026-12-29,12:00,Lexington High School,Walpole High School,Walpole High School,Walpole High School Fieldhouse,,,N
 2026-2027,Basketball,Boys,JV,2026-12-30,11:30,Catholic Memorial Middle/High School,Newton North High School,Catholic Memorial Middle/High School,Catholic Memorial HS/MS Ronald S. Perry Gymnasium,,,N
 2026-2027,Basketball,Boys,JV,2026-12-30,17:00,Needham High School,Xaverian Brothers High School,Xaverian Brothers High School,Xaverian Brothers High School Varsity Gym,,,N
@@ -407,13 +405,12 @@ school_year,sport,gender,level,date,time,team_1,team_2,home_team,location,winner
 2026-2027,Basketball,Boys,Varsity,2026-12-22,18:30,Milton High School,Natick High School,Milton High School,Milton High School Copeland Field House,,,Normal
 2026-2027,Basketball,Boys,Varsity,2026-12-22,18:30,Walpole High School,Wellesley High School,Walpole High School,Walpole High School Gym,,,Normal
 2026-2027,Basketball,Boys,Varsity,2026-12-28,14:00,Braintree High School,Lexington High School,Lexington High School,Sharon High School,,,Normal
-2026-2027,Basketball,Boys,Varsity,2026-12-28,15:00,Needham High School,TBA,Needham High School,Needham High School A Gym,,,L
+2026-2027,Basketball,Boys,Varsity,2026-12-28,15:00,Algonquin Regional High School,Needham High School,Needham High School,Needham High School A Gym,,,L
 2026-2027,Basketball,Boys,Varsity,2026-12-28,16:00,Cathedral High School,Walpole High School,Walpole High School,Belmont (MA) High School Wenner Field House,,,Normal
 2026-2027,Basketball,Boys,Varsity,2026-12-28,17:00,Dennis-Yarmouth Regional High School,Weymouth High School,Weymouth High School,Abington High School Gym,,,Normal
 2026-2027,Basketball,Boys,Varsity,2026-12-28,17:15,Newton North High School,Newton South High School,Newton North High School,Newton North High School,,,Normal
 2026-2027,Basketball,Boys,Varsity,2026-12-28,17:15,North Middlesex,Wellesley High School,Wellesley High School,Wellesley High School Gym,,,L
 2026-2027,Basketball,Boys,Varsity,2026-12-28,17:30,Canton High School,Milton High School,Milton High School,Milton High School Copeland Field House,,,Normal
-2026-2027,Basketball,Boys,Varsity,2026-12-28,18:00,Algonquin Regional High School,Needham High School,Algonquin Regional High School,Algonquin Regional High School Gym A,,,L
 2026-2027,Basketball,Boys,Varsity,2026-12-28,TBA,Braintree High School,Davenport Classic,,TBA,,,
 2026-2027,Basketball,Boys,Varsity,2026-12-28,TBA,Cambridge Legends Classic,Natick High School,,,,,None
 2026-2027,Basketball,Boys,Varsity,2026-12-28,TBA,Garden City Tournament,Newton North High School,,TBA,,,
@@ -431,6 +428,7 @@ school_year,sport,gender,level,date,time,team_1,team_2,home_team,location,winner
 2026-2027,Basketball,Boys,Varsity,2027-01-08,18:30,Milton High School,Weymouth High School,Weymouth High School,Weymouth High School Gymnasium,,,Normal
 2026-2027,Basketball,Boys,Varsity,2027-01-08,18:30,Newton North High School,Wellesley High School,Wellesley High School,Wellesley High School Gym,,,Normal
 2026-2027,Basketball,Boys,Varsity,2027-01-08,18:45,Braintree High School,Needham High School,Needham High School,Needham High School A Gym,,,Normal
+2026-2027,Basketball,Boys,Varsity,2027-01-09,14:30,Wellesley High School,Winchester High School,Winchester High School,TD Garden TD Garden,,,T
 2026-2027,Basketball,Boys,Varsity,2027-01-09,15:00,Brookline High School,Everett High School,Everett High School,Everett High School Gym,,,N
 2026-2027,Basketball,Boys,Varsity,2027-01-10,13:00,Beverly High School,Newton North High School,Beverly High School,Beverly HS Gym,,,Normal
 2026-2027,Basketball,Boys,Varsity,2027-01-10,TBA,Framingham High School,Somerville High School,Framingham High School,Framingham High School Gym,,,L
@@ -3034,6 +3032,7 @@ school_year,sport,gender,level,date,time,team_1,team_2,home_team,location,winner
 2026-2027,Swimming & Diving,Boys,Varsity,2027-01-15,16:30,Lexington High School,Newton North High School,Newton North High School,Newton North High School Swimming Pool,,,L
 2026-2027,Swimming & Diving,Boys,Varsity,2027-01-19,16:00,Brookline High School,Newton North High School,Brookline High School,Brookline Pool - Kirrane Aquatics Center Kirrane Aquatics Center - Brookline High School,,,L
 2026-2027,Swimming & Diving,Boys,Varsity,2027-01-19,18:00,Needham High School,Wellesley High School,Wellesley High School,Boston Sports Institute Boston Sports Instititute,,,L
+2026-2027,Swimming & Diving,Boys,Varsity,2027-01-22,15:45,Catholic Memorial Middle/High School,Natick High School,Catholic Memorial Middle/High School,Hyde Park YMCA Swimming Pool,,,L
 2026-2027,Swimming & Diving,Boys,Varsity,2027-01-26,TBA,@ TBA,Newton North High School,@ TBA,TBA,,,L
 2026-2027,Swimming & Diving,Boys,Varsity,2027-01-27,TBA,@ TBA,Newton North High School,@ TBA,TBA,,,L
 2026-2027,Swimming & Diving,Girls,Varsity,2026-09-08,16:00,Acton-Boxborough,Brookline High School,Brookline High School,Brookline Pool - Kirrane Aquatics Center Kirrane Aquatics Center - Brookline High School,Brookline High School,87-99,N
