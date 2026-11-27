@@ -1604,10 +1604,11 @@ school_year,sport,gender,level,date,time,team_1,team_2,home_team,location,winner
 2026-2027,Football,Boys,Varsity,2026-11-14,12:00,Brockton High School,Framingham High School,Brockton High School,Brockton High School Marciano Stadium,Brockton High School,34-0,N
 2026-2027,Football,Boys,Varsity,2026-11-20,18:30,Scituate High School,Walpole High School,Scituate High School,Bridgewater-Raynham Regional HS Stadium,Walpole High School,28-29,L
 2026-2027,Football,Boys,Varsity,2026-11-26,10:00,Braintree High School,Milton High School,Milton High School,Milton High School Brooks Field Turf,,,L
-2026-2027,Football,Boys,Varsity,2026-11-26,10:00,Brookline High School,Newton North High School,Newton North High School,Newton North High School Dickinson Stadium,,,Normal
+2026-2027,Football,Boys,Varsity,2026-11-26,10:00,Brookline High School,Newton North High School,Newton North High School,Newton North High School Dickinson Stadium,Newton North High School,0-30,Normal
 2026-2027,Football,Boys,Varsity,2026-11-26,10:00,Framingham High School,Natick High School,Natick High School,Natick High School Multipurpose Turf Field,,,L
 2026-2027,Football,Boys,Varsity,2026-11-26,10:00,Needham High School,Wellesley High School,Needham High School,Needham - Memorial Field HS Turf,,,L
 2026-2027,Football,Boys,Varsity,2026-11-26,10:00,Walpole High School,Weymouth High School,Walpole High School,Walpole High School Turco Field (turf),,,L
+2026-2027,Football,Boys,Varsity,2026-12-06,15:00,Tewksbury Memorial High School,Walpole High School,Tewksbury Memorial High School,Boston College Alumni Stadium,,,L
 2026-2027,Football,Girls,Varsity,2026-11-25,13:00,Needham High School,Wellesley High School,Wellesley High School,Wellesley High School Stadium,,,L
 2026-2027,Golf,Boys,JV,2026-09-03,15:00,Milton High School,TBA,Milton High School,Ponkapoag Golf Course Ponkapoag Golf Course,,,Normal
 2026-2027,Golf,Boys,JV,2026-09-03,16:00,Dover-Sherborn High School,Natick High School,Dover-Sherborn High School,Sassamon Trace Golf Course Sassamon Trace Golf Course,,,Normal
@@ -1807,6 +1808,7 @@ school_year,sport,gender,level,date,time,team_1,team_2,home_team,location,winner
 2026-2027,Ice Hockey,Boys,JV,2026-12-19,14:00,Braintree High School,Milton High School,Braintree High School,Shea Rink Quincy Shea Rink,,,L
 2026-2027,Ice Hockey,Boys,JV,2026-12-19,14:00,Braintree High School - JV2,Milton High School,Braintree High School - JV2,Shea Rink Quincy Shea Rink,,,L
 2026-2027,Ice Hockey,Boys,JV,2026-12-19,18:00,Marshfield High School,Weymouth High School,Weymouth High School,Connell Rink - Weymouth MDC Abington Middle School Gym,,,N
+2026-2027,Ice Hockey,Boys,JV,2026-12-20,11:40,Medway High School,Wellesley High School,Medway High School,New England Sports Center (Marlboro) NESC Rink 8,,,L
 2026-2027,Ice Hockey,Boys,JV,2026-12-20,13:20,Medfield Senior High School,Natick High School,Medfield Senior High School,Cadillac Ice Arena - Walpole NHL Rink,,,L
 2026-2027,Ice Hockey,Boys,JV,2026-12-20,13:30,Brookline High School,Walpole High School,Walpole High School,Cadillac Ice Arena - Walpole Olympic Rink,,,L
 2026-2027,Ice Hockey,Boys,JV,2026-12-20,14:40,Needham High School,Newton North High School,Needham High School,Cadillac Ice Arena - Walpole NHL Rink,,,L
@@ -1846,6 +1848,7 @@ school_year,sport,gender,level,date,time,team_1,team_2,home_team,location,winner
 2026-2027,Ice Hockey,Boys,JV,2027-01-23,14:00,Braintree High School,Natick High School,Braintree High School,Shea Rink Quincy Shea Rink,,,L
 2026-2027,Ice Hockey,Boys,JV,2027-01-23,14:00,Braintree High School - JV2,Natick High School,Braintree High School - JV2,Shea Rink Quincy Shea Rink,,,L
 2026-2027,Ice Hockey,Boys,JV,2027-01-23,17:30,Natick High School,Weymouth High School,Natick High School,Chase Arena (Natick) Chase Arena,,,N
+2026-2027,Ice Hockey,Boys,JV,2027-01-24,08:10,Medway High School,Wellesley High School,Medway High School,New England Sports Center (Marlboro) NESC Rink 8,,,L
 2026-2027,Ice Hockey,Boys,JV,2027-01-24,14:50,Medfield Senior High School,Newton North High School,Medfield Senior High School,Cadillac Ice Arena - Walpole Olympic Rink,,,L
 2026-2027,Ice Hockey,Boys,JV,2027-01-24,16:10,Brookline High School,Needham High School,Needham High School,Cadillac Ice Arena - Walpole NHL Rink,,,L
 2026-2027,Ice Hockey,Boys,JV,2027-01-24,19:30,Braintree High School,Marshfield High School,Braintree High School,The Bog - Kingston The Bog - Rink 1,,,L
