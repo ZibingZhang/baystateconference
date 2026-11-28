@@ -1767,6 +1767,7 @@ school_year,sport,gender,level,date,time,team_1,team_2,home_team,location,winner
 2026-2027,Gymnastics,Girls,Varsity,2026-12-21,18:30,Newton North High School,Newton South High School,Newton North High School,Newton North High School Newton North SOA,,,L
 2026-2027,Gymnastics,Girls,Varsity,2026-12-21,19:30,Walpole High School,Wellesley High School,Walpole High School,Brodericks Gymnastics Academy Walpole Broderick's Gymnastics Academy Walpole,,,L
 2026-2027,Gymnastics,Girls,Varsity,2026-12-22,18:00,Walpole High School,Wellesley High School,Walpole High School,Brodericks Gymnastics Academy Walpole Broderick's Gymnastics Academy Walpole,,,L
+2026-2027,Gymnastics,Girls,Varsity,2026-12-22,19:00,Braintree High School,Framingham High School,Framingham High School,Shens Gymnastics Academy Shens Gymnastics Academy,,,L
 2026-2027,Gymnastics,Girls,Varsity,2026-12-22,19:00,Natick High School,Newton North High School,Newton North High School,Newton North High School Newton North SOA,,,L
 2026-2027,Gymnastics,Girls,Varsity,2027-01-03,08:30,Framingham High School,Hopkinton/Holliston/Millis/Medway with 10 others,Hopkinton/Holliston/Millis/Medway with 10 others,Elite Gymnastics Academy Elite Gymnastics Academy,,,N
 2026-2027,Gymnastics,Girls,Varsity,2027-01-03,08:30,Hopkinton/Holliston/Millis/Medway with 10 others,Natick High School,Hopkinton/Holliston/Millis/Medway with 10 others,Elite Gymnastics Academy Elite Gymnastics Academy,,,N
@@ -1774,9 +1775,13 @@ school_year,sport,gender,level,date,time,team_1,team_2,home_team,location,winner
 2026-2027,Gymnastics,Girls,Varsity,2027-01-03,08:30,Hopkinton/Holliston/Millis/Medway with 10 others,Walpole High School,Hopkinton/Holliston/Millis/Medway with 10 others,Elite Gymnastics Academy Elite Gymnastics Academy,,,N
 2026-2027,Gymnastics,Girls,Varsity,2027-01-03,08:30,Hopkinton/Holliston/Millis/Medway with 10 others,Wellesley High School,Hopkinton/Holliston/Millis/Medway with 10 others,Elite Gymnastics Academy Elite Gymnastics Academy,,,N
 2026-2027,Gymnastics,Girls,Varsity,2027-01-05,18:30,Needham High School,Newton North High School,Needham High School,Needham High School B Gym,,,L
-2026-2027,Gymnastics,Girls,Varsity,2027-01-07,18:30,Newton North High School,TBA,Newton North High School,Newton North High School Newton North SOA,,,L
+2026-2027,Gymnastics,Girls,Varsity,2027-01-05,19:00,BrookWood,Framingham High School,Framingham High School,Shens Gymnastics Academy Shens Gymnastics Academy,,,L
+2026-2027,Gymnastics,Girls,Varsity,2027-01-05,19:00,Brookline High School,Framingham High School,Framingham High School,Shens Gymnastics Academy Shens Gymnastics Academy,,,L
+2026-2027,Gymnastics,Girls,Varsity,2027-01-07,18:30,BrookWood,Newton North High School,Newton North High School,Newton North High School Newton North SOA,,,L
+2026-2027,Gymnastics,Girls,Varsity,2027-01-07,18:30,Brookline High School,Newton North High School,Newton North High School,Newton North High School Newton North SOA,,,L
 2026-2027,Gymnastics,Girls,Varsity,2027-01-07,19:30,Framingham High School,Walpole High School,Walpole High School,Brodericks Gymnastics Academy Walpole Broderick's Gymnastics Academy Walpole,,,L
 2026-2027,Gymnastics,Girls,Varsity,2027-01-08,18:30,Braintree High School,Natick High School,Braintree High School,Braintree High School Schuwerk Gymnastics Room,,,L
+2026-2027,Gymnastics,Girls,Varsity,2027-01-10,20:00,Natick High School,Wellesley High School,Wellesley High School,Exxcel Gymnastics Exxcel Gymnastics,,,L
 2026-2027,Gymnastics,Girls,Varsity,2027-01-12,18:30,Natick High School,Needham High School,Needham High School,Needham High School B Gym,,,L
 2026-2027,Gymnastics,Girls,Varsity,2027-01-12,18:30,Newton North High School,Walpole High School,Newton North High School,Newton North High School Newton North SOA,,,L
 2026-2027,Gymnastics,Girls,Varsity,2027-01-15,18:30,Needham High School,Walpole High School,Needham High School,Needham High School B Gym,,,L
@@ -2041,6 +2046,7 @@ school_year,sport,gender,level,date,time,team_1,team_2,home_team,location,winner
 2026-2027,Ice Hockey,Girls,Varsity,2026-12-09,17:00,Needham High School,Waltham High School,Waltham High School,Veterans Rink Waltham Veterans Rink Waltham,,,S
 2026-2027,Ice Hockey,Girls,Varsity,2026-12-09,19:00,Franklin High School,Walpole High School,Walpole High School,Cadillac Ice Arena - Walpole NHL Rink,,,Normal
 2026-2027,Ice Hockey,Girls,Varsity,2026-12-09,19:10,Dedham/DS/Norton Co-op,Natick High School,Dedham/DS/Norton Co-op,Cadillac Ice Arena - Walpole Olympic Rink,,,Normal
+2026-2027,Ice Hockey,Girls,Varsity,2026-12-09,19:20,@ TBA,Weymouth High School,@ TBA,TBA,,,S
 2026-2027,Ice Hockey,Girls,Varsity,2026-12-09,19:20,NSA,Weymouth High School,NSA,Bog Ice Rink Hockey - Bog Ice Rink,,,S
 2026-2027,Ice Hockey,Girls,Varsity,2026-12-09,19:30,Prout School,Walpole High School,Walpole High School,Cadillac Ice Arena - Walpole NHL Rink,,,Normal
 2026-2027,Ice Hockey,Girls,Varsity,2026-12-09,20:00,King Philip Regional High School,Milton High School,King Philip Regional High School,Foxboro Sports Center TBA,,,Normal
