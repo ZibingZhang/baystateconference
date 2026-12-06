@@ -666,6 +666,19 @@ def main() -> None:
     print(f"Wrote {len(resolved)} game(s) to {args.out}")
 
 
+def resolved_game_sort_key(g: ResolvedGame) -> tuple:
+    return (
+        g.school_year,
+        g.sport,
+        g.gender or "",
+        g.level,
+        g.date or "9999-99-99",
+        g.time or "",
+        g.team_1,
+        g.team_2,
+    )
+
+
 def write_resolved_csv(games: list[Game], out: str) -> list[ResolvedGame]:
     fieldnames = [
         "school_year",
@@ -683,7 +696,7 @@ def write_resolved_csv(games: list[Game], out: str) -> list[ResolvedGame]:
         "game_type",
     ]
 
-    resolved = resolve_game_pairs(games)
+    resolved = sorted(resolve_game_pairs(games), key=resolved_game_sort_key)
     with open(out, "w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=fieldnames)
         writer.writeheader()
