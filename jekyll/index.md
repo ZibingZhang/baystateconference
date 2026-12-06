@@ -22,3 +22,9 @@ Across those schools, the conference fields teams in dozens of sports, from foot
 Here you'll find schedules and results for every game, updated daily, along with sport-specific pages that break down standings, rosters, and season history by school.
 
 {% include todays-games.html %}
+
+## In the News
+
+{% include news-feed.html mode="home" limit=6 %}
+
+[See the full archive →]({{ '/news/' | relative_url }})

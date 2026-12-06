@@ -1,0 +1,220 @@
+// Powers both the home-page "In the News" widget and the /news/ archive
+// page. Both fetch resources/news/index.json + shard files straight from
+// the news-data branch via raw.githubusercontent.com - nothing here is
+// baked in at Jekyll build time (see rss-news/ and the repo's CLAUDE.md),
+// so new articles show up without a site rebuild.
+//
+// Article objects come from rss-news/lambda_function.py and look like:
+// { title, url, source, published, added, summary, schools: [...], sports: [...] }
+
+function newsFeedRawUrl(root, path) {
+  return `${root.replace(/\/+$/, "")}/${path}`;
+}
+
+async function fetchNewsFeedJson(url) {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`Request failed with status ${response.status}`);
+  return response.json();
+}
+
+// Sorts newest-first by the article's own `published` date, not by
+// `added` (when our pipeline happened to pick it up). Feeds are polled in
+// a fixed order within each run, so an older article from a feed
+// processed later could otherwise sort above a newer one from a feed
+// processed earlier - real-world recency has to come from `published`.
+// `added` only breaks ties between same-day articles, so same-day entries
+// still land in discovery order rather than an arbitrary one.
+function sortArticlesDesc(articles) {
+  return [...articles].sort((a, b) => {
+    const publishedCompare = (b.published || "").localeCompare(a.published || "");
+    return publishedCompare !== 0 ? publishedCompare : (b.added || "").localeCompare(a.added || "");
+  });
+}
+
+function formatArticleDate(isoDate) {
+  if (!isoDate) return "";
+  const date = new Date(isoDate);
+  if (Number.isNaN(date.getTime())) return isoDate;
+  return date.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+}
+
+// Built with createElement/textContent rather than innerHTML - article
+// title/summary/source ultimately come from third-party RSS feeds (and an
+// LLM relevance pass), so they're untrusted text, not markup.
+function renderNewsFeedItem(article) {
+  const li = document.createElement("li");
+  li.className = "news-feed-item directory-file";
+
+  const a = document.createElement("a");
+  a.href = article.url;
+  a.target = "_blank";
+  a.rel = "noopener";
+
+  const icon = document.createElement("span");
+  icon.className = "material-symbols-outlined";
+  icon.setAttribute("aria-hidden", "true");
+  icon.textContent = "open_in_new";
+
+  const body = document.createElement("span");
+  body.className = "news-feed-item-body";
+
+  const title = document.createElement("span");
+  title.className = "news-feed-item-title";
+  title.textContent = article.title || article.url;
+
+  const meta = document.createElement("span");
+  meta.className = "news-feed-item-meta";
+  meta.textContent = [
+    article.source,
+    formatArticleDate(article.published),
+    (article.sports || []).join(", "),
+    (article.schools || []).join(", "),
+  ]
+    .filter(Boolean)
+    .join(" · ");
+
+  body.append(title, meta);
+
+  if (article.summary) {
+    const summary = document.createElement("span");
+    summary.className = "news-feed-item-summary";
+    summary.textContent = article.summary;
+    body.append(summary);
+  }
+
+  a.append(icon, body);
+  li.append(a);
+  return li;
+}
+
+function initNewsFeed(container) {
+  const mode = container.dataset.mode || "home";
+  const rawRoot = container.dataset.repoRawRoot;
+  const limit = parseInt(container.dataset.limit, 10) || 6;
+
+  const list = container.querySelector(".news-feed-list");
+  const loading = container.querySelector(".news-feed-loading");
+  const empty = container.querySelector(".news-feed-empty");
+  const error = container.querySelector(".news-feed-error");
+  const loadMoreBtn = container.querySelector(".news-feed-load-more");
+  const schoolSelect = container.querySelector(".news-feed-filter-school");
+  const sportSelect = container.querySelector(".news-feed-filter-sport");
+  const sourceSelect = container.querySelector(".news-feed-filter-source");
+
+  if (!rawRoot || !list) return;
+
+  // Shard keys from index.json, newest first. loadedShardIndex tracks how
+  // far into that list "Load more" has gotten; loadedArticles accumulates
+  // every article from every shard fetched so far.
+  let shardKeys = [];
+  let loadedShardIndex = -1;
+  let loadedArticles = [];
+
+  // Rebuilds the filter dropdowns from whatever's loaded so far, since
+  // older shards can introduce schools/sports not present in the newest
+  // one. Preserves the current selection where it still applies.
+  function populateFilterOptions() {
+    if (!schoolSelect || !sportSelect || !sourceSelect) return;
+
+    const schools = new Set();
+    const sports = new Set();
+    const sources = new Set();
+    loadedArticles.forEach((article) => {
+      (article.schools || []).forEach((school) => schools.add(school));
+      (article.sports || []).forEach((sport) => sports.add(sport));
+      if (article.source) sources.add(article.source);
+    });
+
+    function fillSelect(select, values, allLabel) {
+      const currentValue = select.value;
+      select.innerHTML = "";
+      const allOption = document.createElement("option");
+      allOption.value = "";
+      allOption.textContent = allLabel;
+      select.append(allOption);
+      [...values].sort().forEach((value) => {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = value;
+        select.append(option);
+      });
+      select.value = currentValue;
+    }
+
+    fillSelect(schoolSelect, schools, "All schools");
+    fillSelect(sportSelect, sports, "All sports");
+    fillSelect(sourceSelect, sources, "All sources");
+  }
+
+  function render() {
+    const school = schoolSelect ? schoolSelect.value : "";
+    const sport = sportSelect ? sportSelect.value : "";
+    const source = sourceSelect ? sourceSelect.value : "";
+
+    let articles = sortArticlesDesc(loadedArticles);
+    if (school) articles = articles.filter((article) => (article.schools || []).includes(school));
+    if (sport) articles = articles.filter((article) => (article.sports || []).includes(sport));
+    if (source) articles = articles.filter((article) => article.source === source);
+    if (mode === "home") articles = articles.slice(0, limit);
+
+    list.innerHTML = "";
+    articles.forEach((article) => list.append(renderNewsFeedItem(article)));
+    list.hidden = articles.length === 0;
+
+    if (empty) empty.hidden = articles.length > 0;
+    if (loadMoreBtn) loadMoreBtn.hidden = loadedShardIndex >= shardKeys.length - 1;
+  }
+
+  // Fetches the next not-yet-loaded shard and merges it in. A shard that's
+  // listed in index.json but 404s (e.g. a race with the Lambda's own
+  // two-file commit) is skipped rather than blocking everything already
+  // loaded.
+  async function loadNextShard() {
+    if (loadedShardIndex >= shardKeys.length - 1) return;
+    loadedShardIndex += 1;
+    const shardKey = shardKeys[loadedShardIndex];
+    try {
+      const shardArticles = await fetchNewsFeedJson(newsFeedRawUrl(rawRoot, `resources/news/${shardKey}.json`));
+      loadedArticles = loadedArticles.concat(shardArticles);
+    } catch {
+      // leave loadedShardIndex advanced so "Load more" doesn't retry it forever
+    }
+  }
+
+  async function init() {
+    try {
+      const index = await fetchNewsFeedJson(newsFeedRawUrl(rawRoot, "resources/news/index.json"));
+      shardKeys = Array.isArray(index.shards) ? index.shards : [];
+      if (shardKeys.length > 0) await loadNextShard();
+
+      if (loading) loading.hidden = true;
+      populateFilterOptions();
+      render();
+    } catch {
+      if (loading) loading.hidden = true;
+      if (error) error.hidden = false;
+    }
+  }
+
+  if (loadMoreBtn) {
+    loadMoreBtn.addEventListener("click", async () => {
+      loadMoreBtn.disabled = true;
+      await loadNextShard();
+      populateFilterOptions();
+      render();
+      loadMoreBtn.disabled = false;
+    });
+  }
+
+  if (schoolSelect) schoolSelect.addEventListener("change", render);
+  if (sportSelect) sportSelect.addEventListener("change", render);
+  if (sourceSelect) sourceSelect.addEventListener("change", render);
+
+  init();
+}
+
+function initNewsFeeds() {
+  document.querySelectorAll(".news-feed").forEach(initNewsFeed);
+}
+
+initNewsFeeds();

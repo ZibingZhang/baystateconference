@@ -1,0 +1,11 @@
+feedparser
+trafilatura
+anthropic
+requests
+pyyaml
+# Already present in the Lambda runtime itself, but listed anyway since
+# dry_run.py needs it too for running this locally.
+boto3
+# dry_run.py-only (not used by lambda_function.py/handler() in production -
+# Lambda env vars are set directly, there's no .env file there).
+python-dotenv

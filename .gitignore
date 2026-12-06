@@ -1,6 +1,7 @@
 _site
 .claude
 .DS_Store
+.env
 .sass-cache
 .jekyll-cache
 .jekyll-metadata

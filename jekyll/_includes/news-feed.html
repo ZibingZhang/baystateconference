@@ -1,0 +1,52 @@
+{%- comment -%}
+  Renders the Bay State Conference news feed, fetched client-side straight
+  from the `news-data` branch's resources/news/ JSON (see rss-news/ and the
+  repo's CLAUDE.md) - nothing here is baked in at Jekyll build time, so new
+  articles show up without waiting for a site rebuild.
+
+  mode="home" (default): shows the most recent `limit` articles from the
+  newest shard only, no filters, no pagination - a small home-page widget.
+
+  mode="archive": fetches the shard index once, lets the visitor filter by
+  school/sport/source, and lazy-loads older shards via a "Load more" button.
+
+  Usage: {% include news-feed.html %}
+         {% include news-feed.html mode="archive" %}
+{%- endcomment -%}
+{%- assign mode = include.mode | default: "home" -%}
+<div class="news-feed" data-mode="{{ mode }}" data-repo-raw-root="https://raw.githubusercontent.com/ZibingZhang/baystateconference/news-data" data-limit="{{ include.limit | default: 6 }}">
+  {%- if mode == "archive" -%}
+  <div class="news-feed-filters">
+    <label>
+      School
+      <select class="news-feed-filter-school">
+        <option value="">All schools</option>
+      </select>
+    </label>
+    <label>
+      Sport
+      <select class="news-feed-filter-sport">
+        <option value="">All sports</option>
+      </select>
+    </label>
+    <label>
+      Source
+      <select class="news-feed-filter-source">
+        <option value="">All sources</option>
+      </select>
+    </label>
+  </div>
+  {%- endif -%}
+  <div class="news-feed-loading loading-indicator file-browser-loading">
+    <span class="material-symbols-outlined icon-spin" aria-hidden="true">progress_activity</span>
+    <span>Loading news…</span>
+  </div>
+  <ul class="news-feed-list directory-tree" hidden></ul>
+  <p class="news-feed-empty file-browser-empty" hidden>No articles yet.</p>
+  <p class="news-feed-error file-browser-error" hidden>Unable to load the news feed. Please try again later.</p>
+  {%- if mode == "archive" -%}
+  <button type="button" class="news-feed-load-more" hidden>Load more</button>
+  {%- endif -%}
+</div>
+
+<script src="{{ '/assets/js/news-feed.js' | relative_url }}" defer></script>

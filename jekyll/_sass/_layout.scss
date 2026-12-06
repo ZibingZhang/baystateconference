@@ -1,3 +1,24 @@
+// Tells the browser which native-control color scheme to render (select
+// dropdown popups, checkboxes, scrollbars, etc. - anything CSS can't
+// reach directly). Set here rather than in skins/auto.scss so it doesn't
+// need to track that file's per-skin $color-scheme-auto/$color-scheme-dark
+// build-time logic. `light dark` lets the browser pick based on the OS
+// preference by default; the two overrides below mirror the exact
+// data-theme attribute selectors skins/auto.scss already uses for the
+// manual theme toggle, so an explicit light/dark choice governs native
+// controls too, not just the page's own colors.
+:root {
+  color-scheme: light dark;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
 /**
  * Site header
  */
@@ -1949,6 +1970,122 @@ article.post:has(table) {
     color: $brand-color-dimmed;
     text-align: center;
     width: 1.25em;
+  }
+}
+
+// Bay State Conference news feed (home-page widget + /news/ archive) -
+// resources/news/ fetched client-side at runtime, see assets/js/news-feed.js
+// and rss-news/. Rows reuse .directory-file's bordered-row layout above;
+// only the per-article metadata/summary lines and the archive's
+// filter/load-more controls are new here.
+.news-feed {
+  @extend %bordered-panel;
+}
+
+// Matches .file-browser-search's toolbar treatment (same background/
+// border/corner-radius) rather than a plain border-bottom, so this reads
+// as the same kind of control strip as the rest of the site instead of a
+// plain unstyled filter row.
+.news-feed-filters {
+  @extend %panel-toolbar;
+  flex-wrap: wrap;
+  gap: 6px $spacing-unit;
+
+  label {
+    align-items: center;
+    color: $brand-color-dimmed;
+    display: flex;
+    gap: 6px;
+    @include relative-font-size(0.9375);
+  }
+}
+
+// Native <select>s left unstyled pick up the OS/browser's own light-mode
+// chrome regardless of the site's active theme - explicitly setting
+// background/color/border here (same tokens every other themed control
+// on the site uses) instead of accepting the UA default is what actually
+// fixes that for the closed control. `color-scheme` above (see the
+// :root rules near the top of this file) does the same for the native
+// dropdown popup, which isn't otherwise reachable with CSS.
+.news-feed-filter-school,
+.news-feed-filter-sport,
+.news-feed-filter-source {
+  background-color: $background-color;
+  border: 1px solid $border-color-01;
+  border-radius: $radius-sm;
+  color: $text-color;
+  cursor: pointer;
+  font-family: inherit;
+  padding: 2px 6px;
+  @include relative-font-size(0.9375);
+
+  &:hover {
+    border-color: $brand-color-dimmed;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $brand-color-dimmed;
+    outline-offset: 1px;
+  }
+
+  // Firefox/Chrome respect this for the open listbox's own rendering;
+  // Safari doesn't expose a styling hook for it at all, so this is a
+  // partial, best-effort improvement rather than full coverage.
+  option {
+    background-color: $background-color;
+    color: $text-color;
+  }
+}
+
+// Overrides .directory-file's single-line centering so the icon aligns
+// with the top of the stacked title/meta/summary lines below instead of
+// their vertical midpoint.
+.news-feed-item {
+  align-items: flex-start;
+
+  a {
+    align-items: flex-start;
+  }
+}
+
+.news-feed-item-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.news-feed-item-title {
+  color: $text-color;
+}
+
+.news-feed-item-meta {
+  color: $brand-color-dimmed;
+  @include relative-font-size(0.85);
+}
+
+.news-feed-item-summary {
+  color: $text-color;
+  @include relative-font-size(0.9375);
+}
+
+.news-feed-load-more {
+  background-color: $background-color;
+  border: none;
+  border-top: 1px solid $border-color-01;
+  color: $link-base-color;
+  cursor: pointer;
+  display: block;
+  padding: $panel-row-padding;
+  text-align: center;
+  width: 100%;
+
+  &:hover {
+    background-color: $code-background-color;
+  }
+
+  &[hidden] {
+    display: none;
   }
 }
 
