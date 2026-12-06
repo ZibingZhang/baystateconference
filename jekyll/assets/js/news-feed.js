@@ -31,6 +31,13 @@ function sortArticlesDesc(articles) {
   });
 }
 
+// Schools come through as full MIAA names ("Needham High School"); the
+// "High School" suffix is redundant in a sports news feed, so it's
+// stripped everywhere a school name is displayed.
+function stripHighSchoolSuffix(name) {
+  return name.replace(/\s+High School$/, "");
+}
+
 function formatArticleDate(isoDate) {
   if (!isoDate) return "";
   const date = new Date(isoDate);
@@ -68,7 +75,7 @@ function renderNewsFeedItem(article) {
     article.source,
     formatArticleDate(article.published),
     (article.sports || []).join(", "),
-    (article.schools || []).join(", "),
+    (article.schools || []).map(stripHighSchoolSuffix).join(", "),
   ]
     .filter(Boolean)
     .join(" · ");
@@ -129,7 +136,7 @@ function initNewsFeed(container) {
       if (article.source) sources.add(article.source);
     });
 
-    function fillSelect(select, values, allLabel) {
+    function fillSelect(select, values, allLabel, formatLabel) {
       const currentValue = select.value;
       select.innerHTML = "";
       const allOption = document.createElement("option");
@@ -139,13 +146,13 @@ function initNewsFeed(container) {
       [...values].sort().forEach((value) => {
         const option = document.createElement("option");
         option.value = value;
-        option.textContent = value;
+        option.textContent = formatLabel ? formatLabel(value) : value;
         select.append(option);
       });
       select.value = currentValue;
     }
 
-    fillSelect(schoolSelect, schools, "All schools");
+    fillSelect(schoolSelect, schools, "All schools", stripHighSchoolSuffix);
     fillSelect(sportSelect, sports, "All sports");
     fillSelect(sourceSelect, sources, "All sources");
   }
