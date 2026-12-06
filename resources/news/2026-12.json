@@ -10,7 +10,9 @@
       "Needham High School",
       "Wellesley High School"
     ],
-    "sport": "Football"
+    "sports": [
+      "Football"
+    ]
   },
   {
     "title": "Div. 4 Super Bowl preview: Walpole vs. Tewksbury should be a barnburner",
@@ -22,7 +24,9 @@
     "schools": [
       "Walpole High School"
     ],
-    "sport": "Football"
+    "sports": [
+      "Football"
+    ]
   },
   {
     "title": "Globe Schools Insider: All the highlights from Saturday\u2019s four Super Bowls",
@@ -34,6 +38,8 @@
     "schools": [
       "Walpole High School"
     ],
-    "sport": "Football"
+    "sports": [
+      "Football"
+    ]
   }
 ]
