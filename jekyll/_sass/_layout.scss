@@ -1058,6 +1058,22 @@
   @extend %card-grid;
 }
 
+// Fixed 2-column layout, for a short, fixed-size card list (currently just
+// the home page's News/Schools/Sports/Schedules) where auto-fit would
+// otherwise spread all 4 across one row on anything wider than a tablet.
+// Left to %card-grid's auto-fit below $on-palm, same as every other .cards
+// list, since forcing 2 columns at minmax(200px, ...) would overflow a
+// phone-width screen.
+.cards-2x2 {
+  @include media-query($on-palm) {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+
+  @media screen and (min-width: $on-palm + 1) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 .card {
   @extend %card-box;
   padding: $spacing-unit;

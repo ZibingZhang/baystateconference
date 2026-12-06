@@ -3,6 +3,9 @@ layout: page
 title: Bay State Conference
 permalink: /
 home_cards:
+  - title: News
+    icon: newspaper
+    url: /news/
   - title: Schools
     icon: school
     url: /schools/
@@ -14,7 +17,7 @@ home_cards:
     url: /schedules/
 ---
 
-{% include cards.html items=page.home_cards %}
+{% include cards.html items=page.home_cards class="cards-2x2" %}
 
 This is a hub for Bay State Conference athletics, built to make it easier to follow the ten schools that make up the league.
 The Bay State Conference is split into two divisions: the Carey Division (Brookline, Framingham, Natick, Newton North, and Wellesley) and the Herget Division (Braintree, Milton, Needham, Walpole, and Weymouth).
