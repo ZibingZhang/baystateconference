@@ -30,7 +30,7 @@ FEEDS_PATH = Path(__file__).resolve().parent / "feeds.yaml"
 
 # How long a processed article's URL stays in the dedup table - long
 # enough to outlast any feed's own retention window, so a still-listed
-# item is never re-extracted/re-classified on every 15-minute run.
+# item is never re-extracted/re-classified on every 30-minute run.
 SEEN_TTL_SECONDS = 30 * 24 * 60 * 60
 
 # Query-based feeds (the Bing News search feeds in feeds.yaml, used for

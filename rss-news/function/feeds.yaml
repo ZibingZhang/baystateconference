@@ -1,4 +1,4 @@
-# RSS feeds polled every 15 minutes by lambda_function.py, looking for
+# RSS feeds polled every 30 minutes by lambda_function.py, looking for
 # articles about Bay State Conference school sports. Add/remove feeds here
 # and redeploy (sam deploy) to take effect - same "commit the config,
 # redeploy to change it" approach as arbiterlive/arbiter_schedule.py's
@@ -8,10 +8,8 @@
 # expected and fine, since lambda_function.py's keyword + LLM relevance
 # pass is what actually narrows this down, not the feed itself.
 feeds:
-  # Patch.com per-town feeds - one per Bay State Conference town. Each is
-  # that outlet's own feed (not a search query), so no link-unwrapping is
-  # needed - lambda_function.py's _resolve_link() just passes these
-  # through unchanged.
+  # Patch.com per-town feeds, one per BSC town - already the outlet's own
+  # feed, so _resolve_link() passes these through unchanged.
   - "https://patch.com/feeds/aol/massachusetts/braintree"
   - "https://patch.com/feeds/aol/massachusetts/brookline"
   - "https://patch.com/feeds/aol/massachusetts/framingham"
@@ -27,23 +25,25 @@ feeds:
   # Medfield, and Dover (Needham/Wellesley/Walpole overlap with the BSC).
   - "http://www.hometownweekly.net/feed/"
 
-  # Outlets below don't publish their own RSS feed, so these are Bing News
-  # search feeds scoped to the BSC towns instead (one per outlet, since
-  # Bing's `site:` operator can target any domain). Bing News RSS wraps
-  # each item's link in a bing.com/news/apiclick tracking redirect that
-  # carries the real article URL as a plain, unencoded `url` query
-  # param - lambda_function.py's _resolve_link() unwraps it.
+  # More hyperlocal outlets, same model as Hometown Weekly above. No
+  # equivalent for Braintree/Framingham/Weymouth: Framingham's site is
+  # Cloudflare-blocked, and Braintree/Weymouth's only option (Town Brief)
+  # is AI-drafted, not independently reported.
+  - "https://brookline.news/feed/"
+  - "https://miltonscene.com/feed/"
+  - "https://natickreport.com/feed/"
+  - "https://www.newtonbeacon.org/feed/"
+  - "https://www.figcitynews.com/feed/"
+
+  # Outlets below have no RSS feed of their own, so these are per-outlet
+  # Bing News `site:` search feeds scoped to the BSC towns instead. Bing
+  # wraps each link in a bing.com/news/apiclick redirect carrying the real
+  # URL as a plain `url` param - _resolve_link() unwraps it.
   #
-  # Google News's own RSS search was considered instead of Bing's, since
-  # it's the more commonly cited option - but as of writing, its item
-  # links encode the real URL in an opaque token that only resolves
-  # through reverse-engineered, unofficial decoding (fetching the Google
-  # News interstitial page, then POSTing to an internal batchexecute
-  # endpoint with a signature scraped out of that page). That's a real
-  # maintenance liability for a hobby project - it has broken and been
-  # patched by third parties multiple times as Google tweaks the format.
-  # Bing's wrapper hands over the real URL directly in the link itself, so
-  # it's used here instead.
+  # Google News RSS was considered instead, but its links encode the real
+  # URL in an opaque token that only resolves via reverse-engineered,
+  # unofficial decoding - too much maintenance liability for a hobby
+  # project. Bing exposes the real URL directly, so it's used here.
   - "https://www.bing.com/news/search?q=site%3Awickedlocal.com+%28Braintree+OR+Brookline+OR+Framingham+OR+Milton+OR+Natick+OR+Needham+OR+Newton+OR+Walpole+OR+Wellesley+OR+Weymouth+OR+%22Bay+State+Conference%22%29&format=RSS"
   - "https://www.bing.com/news/search?q=site%3Ametrowestdailynews.com+%28Braintree+OR+Brookline+OR+Framingham+OR+Milton+OR+Natick+OR+Needham+OR+Newton+OR+Walpole+OR+Wellesley+OR+Weymouth+OR+%22Bay+State+Conference%22%29&format=RSS"
   - "https://www.bing.com/news/search?q=site%3Abostonherald.com+%28Braintree+OR+Brookline+OR+Framingham+OR+Milton+OR+Natick+OR+Needham+OR+Newton+OR+Walpole+OR+Wellesley+OR+Weymouth+OR+%22Bay+State+Conference%22%29&format=RSS"

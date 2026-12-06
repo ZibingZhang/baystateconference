@@ -1,14 +1,14 @@
 # rss-news
 
 Polls RSS feeds (`feeds.yaml`) for coverage of Bay State Conference school sports, filters candidates by school name, confirms relevance with a single Claude Haiku call per candidate, and publishes confirmed matches to this repo's `news-data` branch.
-In production this runs as an AWS Lambda on a 15-minute schedule (see `template.yaml`) - see the repo's `CLAUDE.md` for the full pipeline and how the site consumes the result.
+In production this runs as an AWS Lambda on a 30-minute schedule (see `template.yaml`) - see the repo's `CLAUDE.md` for the full pipeline and how the site consumes the result.
 
 ## Running locally
 
 ```sh
 cd rss-news
 python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
+.venv/bin/pip install -r function/requirements.txt
 .venv/bin/python3 local_run.py
 ```
 
@@ -53,3 +53,14 @@ One gap worth knowing: the local `--seen-file` doesn't distinguish "classified" 
 ## Deploying
 
 `sam deploy --guided` from this directory, after completing the one-time bootstrap (creating the `news-data` branch, and storing a GitHub PAT + Anthropic API key in SSM Parameter Store - see `template.yaml`'s `Parameters` section for the expected parameter names).
+
+## AWS console links
+
+Everything's deployed to `us-east-2`.
+
+- [Lambda](https://us-east-2.console.aws.amazon.com/lambda/home?region=us-east-2#/functions) - the `NewsFetcherFunction`, its config, and invocation logs.
+- [DynamoDB](https://us-east-2.console.aws.amazon.com/dynamodbv2/home?region=us-east-2#tables) - the `SeenArticlesTable` that dedupes articles across runs.
+- [Systems Manager Parameter Store](https://us-east-2.console.aws.amazon.com/systems-manager/parameters?region=us-east-2) - where the GitHub PAT and Anthropic API key live, as SecureStrings.
+- [EventBridge Scheduler](https://us-east-2.console.aws.amazon.com/scheduler/home?region=us-east-2#/schedules) - the 30-minute schedule that triggers the Lambda.
+- [CloudWatch Logs](https://us-east-2.console.aws.amazon.com/cloudwatch/home?region=us-east-2#logsV2:log-groups) - for debugging a failed or misbehaving run.
+- [CloudFormation](https://us-east-2.console.aws.amazon.com/cloudformation/home?region=us-east-2#/stacks) - the `bsc-news` stack `sam deploy` manages.

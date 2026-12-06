@@ -1,7 +1,7 @@
 AWSTemplateFormatVersion: "2010-09-09"
 Transform: AWS::Serverless-2016-10-31
 Description: >
-  Polls RSS feeds for Bay State Conference sports news every 15 minutes,
+  Polls RSS feeds for Bay State Conference sports news every 30 minutes,
   filters for relevance with a keyword pass + one Claude Haiku call per
   candidate, and publishes confirmed matches to the baystateconference
   repo's news-data branch. See the repo's CLAUDE.md for the full pipeline
@@ -39,7 +39,7 @@ Resources:
     Properties:
       Handler: lambda_function.handler
       Runtime: python3.12
-      CodeUri: .
+      CodeUri: function/
       Timeout: 300
       MemorySize: 512
       Environment:
@@ -60,6 +60,6 @@ Resources:
         Schedule:
           Type: ScheduleV2
           Properties:
-            ScheduleExpression: rate(15 minutes)
+            ScheduleExpression: rate(30 minutes)
             FlexibleTimeWindow:
               Mode: "OFF"

@@ -38,6 +38,11 @@ from pathlib import Path
 import anthropic
 from dotenv import load_dotenv
 
+# The real Lambda-deployed source lives in function/ (kept separate from this
+# script, .env, README.md, etc. so `sam build`'s CodeUri only ever bundles
+# what actually ships - see template.yaml's CodeUri).
+sys.path.insert(0, str(Path(__file__).resolve().parent / "function"))
+
 import github_publish
 from lambda_function import run_pipeline
 from relevance import RelevanceResult
