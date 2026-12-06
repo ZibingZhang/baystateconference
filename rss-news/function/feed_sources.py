@@ -27,6 +27,23 @@ HISTORICAL_RANGES: dict[str, tuple[str, timedelta]] = {
     "month": ("9", timedelta(days=30)),
 }
 
+# Bing's per-item News:Source field (lambda_function.py's `news_source`)
+# reports some outlets as a bare lowercased slug rather than their actual
+# display name - normalize the ones we've seen. Only matters for outlets
+# that go through Bing at all (see feeds.yaml): the historical-range
+# backfill forces every outlet onto Bing, including these, which
+# otherwise poll their own RSS feed and never hit this path.
+BING_SOURCE_NAME_OVERRIDES: dict[str, str] = {
+    "brookline": "Brookline.News",
+    "figcitynews": "Fig City News",
+    "hometownweekly": "Hometown Weekly",
+    "needhamobserver": "Needham Observer",
+}
+
+
+def normalize_source_name(name: str) -> str:
+    return BING_SOURCE_NAME_OVERRIDES.get(name, name)
+
 
 def _bing_url(site: str, schools: list[dict]) -> str:
     """The regular-polling query: all BSC towns/keywords OR'd into a

@@ -21,7 +21,7 @@ import feedparser
 import requests
 
 from extract import extract_article_text, USER_AGENT
-from feed_sources import HISTORICAL_RANGES, load_feed_urls
+from feed_sources import HISTORICAL_RANGES, load_feed_urls, normalize_source_name
 from github_publish import publish_articles
 from relevance import RelevanceResult, assess_relevance, keyword_match, load_schools, load_sports
 
@@ -182,7 +182,7 @@ def run_pipeline(
             # Bing News search feeds (see _resolve_link) carry the real
             # outlet name per-item via News:Source - a publisher's own
             # feed doesn't, so fall back to the feed's own title there.
-            source = entry.get("news_source") or feed_title
+            source = normalize_source_name(entry.get("news_source") or feed_title)
 
             limiter.wait()
             article_text = extract_article_text(url)
