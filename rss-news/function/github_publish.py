@@ -63,23 +63,21 @@ def _put_file(github_token: str, path: str, data: Any, sha: str | None, message:
     resp.raise_for_status()
 
 
-def current_shard_key(now: datetime | None = None) -> str:
-    return (now or datetime.now(timezone.utc)).strftime("%Y-%m")
-
-
 def publish_articles(github_token: str, articles: list[dict]) -> list[dict]:
-    """Appends `articles` to the current month's shard, creating it (and
-    prepending its key to index.json) if this is the first article of a
-    new month. Returns the subset actually appended.
+    """Appends `articles` to the shard for each article's own `published`
+    month (not when the pipeline happened to pick it up - a `--historical-
+    range` backfill or a slow news cycle can easily land articles from
+    several different months in one run), creating a shard - and adding
+    its key to index.json - the first time a given month is seen. Returns
+    the subset actually appended.
 
     Strictly additive: an incoming article whose `url` already exists in
-    the current shard is skipped, never used to overwrite or remove
-    anything already there. This is what makes it safe to call from
-    local_run.py's --publish as well as the real Lambda - the two have
-    separate "seen" tracking (DynamoDB vs. a local file), so without this
-    check a local test run could re-add something production already
-    published. It can only ever add a duplicate-free article; it can never
-    take one away.
+    its shard is skipped, never used to overwrite or remove anything
+    already there. This is what makes it safe to call from local_run.py's
+    --publish as well as the real Lambda - the two have separate "seen"
+    tracking (DynamoDB vs. a local file), so without this check a local
+    test run could re-add something production already published. It can
+    only ever add a duplicate-free article; it can never take one away.
 
     No-ops (returns []) if `articles` is empty, so a run with nothing new
     skips the commit entirely - same convention as fetch-schedule.yaml's
@@ -87,25 +85,39 @@ def publish_articles(github_token: str, articles: list[dict]) -> list[dict]:
     if not articles:
         return []
 
-    shard_key = current_shard_key()
-    shard_path = f"resources/news/{shard_key}.json"
-
-    shard, shard_sha = _get_file(github_token, shard_path)
-    shard = shard or []
-    existing_urls = {entry["url"] for entry in shard}
-    new_articles = [article for article in articles if article["url"] not in existing_urls]
-
-    if not new_articles:
-        return []
-
-    shard = shard + new_articles
-    _put_file(github_token, shard_path, shard, shard_sha, f"Add {len(new_articles)} article(s) to {shard_key}")
+    by_shard_key: dict[str, list[dict]] = {}
+    for article in articles:
+        by_shard_key.setdefault(article["published"][:7], []).append(article)
 
     index, index_sha = _get_file(github_token, INDEX_PATH)
     index = index or {"shards": []}
-    if shard_key not in index["shards"]:
-        index["shards"].insert(0, shard_key)
+    index_dirty = False
+
+    new_articles: list[dict] = []
+    for shard_key, candidates in by_shard_key.items():
+        shard_path = f"resources/news/{shard_key}.json"
+
+        shard, shard_sha = _get_file(github_token, shard_path)
+        shard = shard or []
+        existing_urls = {entry["url"] for entry in shard}
+        shard_new_articles = [article for article in candidates if article["url"] not in existing_urls]
+
+        if not shard_new_articles:
+            continue
+
+        shard = shard + shard_new_articles
+        _put_file(
+            github_token, shard_path, shard, shard_sha, f"Add {len(shard_new_articles)} article(s) to {shard_key}"
+        )
+        new_articles.extend(shard_new_articles)
+
+        if shard_key not in index["shards"]:
+            index["shards"].append(shard_key)
+            index_dirty = True
+
+    if index_dirty:
+        index["shards"].sort(reverse=True)
         index["updated"] = datetime.now(timezone.utc).isoformat()
-        _put_file(github_token, INDEX_PATH, index, index_sha, f"Add {shard_key} shard to news index")
+        _put_file(github_token, INDEX_PATH, index, index_sha, "Update news index")
 
     return new_articles

@@ -110,6 +110,10 @@ function initNewsFeed(container) {
   let loadedShardIndex = -1;
   let loadedArticles = [];
 
+  // Shards are one per month, so loading this many up front gets the last
+  // few months of articles before the user has to click "Load more".
+  const initialShardCount = 3;
+
   // Rebuilds the filter dropdowns from whatever's loaded so far, since
   // older shards can introduce schools/sports not present in the newest
   // one. Preserves the current selection where it still applies.
@@ -185,7 +189,9 @@ function initNewsFeed(container) {
     try {
       const index = await fetchNewsFeedJson(newsFeedRawUrl(rawRoot, "resources/news/index.json"));
       shardKeys = Array.isArray(index.shards) ? index.shards : [];
-      if (shardKeys.length > 0) await loadNextShard();
+      for (let i = 0; i < initialShardCount && loadedShardIndex < shardKeys.length - 1; i += 1) {
+        await loadNextShard();
+      }
 
       if (loading) loading.hidden = true;
       populateFilterOptions();

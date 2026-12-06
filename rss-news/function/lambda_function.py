@@ -1,4 +1,4 @@
-"""Polls RSS feeds for Bay State Conference sports coverage every 15
+"""Polls RSS feeds for Bay State Conference sports coverage every 30
 minutes (see template.yaml's EventBridge schedule), filters candidates by
 BSC school name, confirms relevance with a single Claude Haiku call per
 candidate, and publishes confirmed matches to this repo's `news-data`
@@ -12,7 +12,6 @@ import calendar
 import os
 import time
 from datetime import datetime, timedelta, timezone
-from pathlib import Path
 from typing import Callable
 from urllib.parse import parse_qs, urlparse
 
@@ -20,13 +19,11 @@ import anthropic
 import boto3
 import feedparser
 import requests
-import yaml
 
 from extract import extract_article_text, USER_AGENT
+from feed_sources import HISTORICAL_RANGES, load_feed_urls
 from github_publish import publish_articles
-from relevance import RelevanceResult, assess_relevance, keyword_match, load_schools
-
-FEEDS_PATH = Path(__file__).resolve().parent / "feeds.yaml"
+from relevance import RelevanceResult, assess_relevance, keyword_match, load_schools, load_sports
 
 # How long a processed article's URL stays in the dedup table - long
 # enough to outlast any feed's own retention window, so a still-listed
@@ -38,16 +35,12 @@ SEEN_TTL_SECONDS = 30 * 24 * 60 * 60
 # articles indefinitely, since they're search results rather than a
 # publisher's own reverse-chronological feed. Skipping anything older than
 # this avoids re-running extraction/relevance on those every run until
-# they happen to age out of the dedup table's own TTL above.
+# they happen to age out of the dedup table's own TTL above. Superseded by
+# HISTORICAL_RANGES's own window when a historical backfill is requested.
 RECENCY_WINDOW = timedelta(days=3)
 
 def _get_secret(ssm_client, parameter_name: str) -> str:
     return ssm_client.get_parameter(Name=parameter_name, WithDecryption=True)["Parameter"]["Value"]
-
-
-def _load_feed_urls() -> list[str]:
-    with open(FEEDS_PATH) as f:
-        return yaml.safe_load(f)["feeds"]
 
 
 def _already_seen(table, url: str) -> bool:
@@ -71,16 +64,16 @@ def _published_date(entry) -> str:
     return entry.get("published", "")[:10]
 
 
-def _entry_too_old(entry) -> bool:
+def _entry_too_old(entry, max_age: timedelta) -> bool:
     """True if `entry` has a parseable publish/update date older than
-    RECENCY_WINDOW. Entries with no parseable date are never skipped this
-    way - only used to filter the query-based (Bing News search) feeds,
-    where old matches can resurface indefinitely."""
+    `max_age`. Entries with no parseable date are never skipped this way -
+    only used to filter the query-based (Bing News search) feeds, where
+    old matches can resurface indefinitely."""
     parsed = entry.get("published_parsed") or entry.get("updated_parsed")
     if not parsed:
         return False
     published_at = datetime.fromtimestamp(calendar.timegm(parsed), tz=timezone.utc)
-    return datetime.now(timezone.utc) - published_at > RECENCY_WINDOW
+    return datetime.now(timezone.utc) - published_at > max_age
 
 
 def _resolve_link(entry) -> str | None:
@@ -112,12 +105,36 @@ def _fetch_feed(feed_url: str) -> feedparser.FeedParserDict:
     return feedparser.parse(response.content)
 
 
+class _RateLimiter:
+    """Enforces a minimum gap between wait() calls, capping outbound
+    requests/sec against the free, unauthenticated sites and Bing
+    searches this pipeline hits - relevant mainly to local_run.py's
+    --historical-range, whose per-term query splitting (see
+    feed_sources.py) fires far more requests in a burst than the regular
+    30-minute poll ever does. `requests_per_second=None` disables
+    limiting entirely (the default, and always true for handler())."""
+
+    def __init__(self, requests_per_second: float | None):
+        self._min_interval = 1 / requests_per_second if requests_per_second else 0
+        self._last_call = 0.0
+
+    def wait(self) -> None:
+        if not self._min_interval:
+            return
+        remaining = self._min_interval - (time.monotonic() - self._last_call)
+        if remaining > 0:
+            time.sleep(remaining)
+        self._last_call = time.monotonic()
+
+
 def run_pipeline(
     *,
     is_seen: Callable[[str], bool],
     mark_seen: Callable[[str, str], None],
-    check_relevance: Callable[[str, list[str]], RelevanceResult],
+    check_relevance: Callable[[str, list[str], list[str]], RelevanceResult],
     max_relevance_calls: int | None = None,
+    historical_range: str | None = None,
+    rate_limit: float | None = None,
 ) -> list[dict]:
     """The core pipeline, with every side effect that differs between a
     real Lambda run and a local dry run passed in: how "already seen" is
@@ -131,12 +148,23 @@ def run_pipeline(
     `max_relevance_calls` stops early once that many articles have reached
     `check_relevance` - a cap on LLM spend while testing against feeds.yaml's
     full, unfiltered feed list. Ignored (no cap) when left as None.
+
+    `historical_range` (a key of feed_sources.HISTORICAL_RANGES) is
+    local_run.py-only - handler() never passes it - and forces every feed
+    onto the date-bounded Bing search path for backfilling older articles
+    a publisher's own feed can no longer reach.
+
+    `rate_limit` (requests/sec, see _RateLimiter) is also local_run.py-only.
     """
     schools = load_schools()
+    sports = load_sports()
+    max_age = HISTORICAL_RANGES[historical_range][1] if historical_range else RECENCY_WINDOW
+    limiter = _RateLimiter(rate_limit)
     published: list[dict] = []
     relevance_calls = 0
 
-    for feed_url in _load_feed_urls():
+    for feed_url in load_feed_urls(schools, historical_range):
+        limiter.wait()
         try:
             feed = _fetch_feed(feed_url)
         except requests.RequestException as exc:
@@ -148,7 +176,7 @@ def run_pipeline(
 
         for entry in feed.entries:
             url = _resolve_link(entry)
-            if not url or _entry_too_old(entry) or is_seen(url):
+            if not url or _entry_too_old(entry, max_age) or is_seen(url):
                 continue
 
             # Bing News search feeds (see _resolve_link) carry the real
@@ -156,6 +184,7 @@ def run_pipeline(
             # feed doesn't, so fall back to the feed's own title there.
             source = entry.get("news_source") or feed_title
 
+            limiter.wait()
             article_text = extract_article_text(url)
             if not article_text:
                 mark_seen(url, "extract_failed")
@@ -172,7 +201,7 @@ def run_pipeline(
             relevance_calls += 1
 
             print(f"  Checking relevance: {entry.get('title', '')!r} (matched {matched_schools})")
-            result = check_relevance(article_text, matched_schools)
+            result = check_relevance(article_text, matched_schools, sports)
             if not result.relevant:
                 mark_seen(url, "rejected")
                 continue
@@ -207,7 +236,7 @@ def handler(event, context):
     published = run_pipeline(
         is_seen=lambda url: _already_seen(table, url),
         mark_seen=lambda url, status: _mark_seen(table, url, status),
-        check_relevance=lambda text, schools: assess_relevance(client, text, schools),
+        check_relevance=lambda text, schools, sports: assess_relevance(client, text, schools, sports),
     )
 
     publish_articles(github_token, published)

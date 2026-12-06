@@ -1,6 +1,6 @@
 # rss-news
 
-Polls RSS feeds (`feeds.yaml`) for coverage of Bay State Conference school sports, filters candidates by school name, confirms relevance with a single Claude Haiku call per candidate, and publishes confirmed matches to this repo's `news-data` branch.
+Polls RSS feeds (`function/feeds.yaml`) for coverage of Bay State Conference school sports, filters candidates by school name, confirms relevance with a single Claude Haiku call per candidate, and publishes confirmed matches to this repo's `news-data` branch.
 In production this runs as an AWS Lambda on a 30-minute schedule (see `template.yaml`) - see the repo's `CLAUDE.md` for the full pipeline and how the site consumes the result.
 
 ## Running locally
@@ -33,6 +33,8 @@ cp .env.example .env   # then edit .env with a real key
 - `--limit N` - stop after `N` articles reach the relevance call, regardless of how many feeds/entries are left. Bounds API spend while testing against the full, unfiltered feed list in `feeds.yaml` - without it, a single run can rack up a lot more Haiku calls than you'd expect (see the note on keyword-match recall in `relevance.py`).
 - `--seen-file PATH` - use a different "seen" file instead of the default `.local_run_seen.json`. Handy for keeping separate seen-state between, say, testing against the full feed list vs. one feed in isolation.
 - `--publish` - actually commit confirmed matches to the `news-data` branch on GitHub, instead of just printing them. See Publishing for real below.
+- `--historical-range {day,week,month}` - backfill older articles instead of relying on each outlet's own feed (which is just "latest N items" and can't reach back further than that). Forces every outlet in `feeds.yaml` onto a date-bounded Bing News search instead - see `function/feed_sources.py`. `month` is the largest option, since articles older than that outlive the production DynamoDB dedup table's own TTL anyway (see `lambda_function.py`'s `SEEN_TTL_SECONDS`). Issues one query per BSC town/keyword per outlet rather than one combined query, since testing found Bing's own ranking buries genuine matches as soon as an OR appears in the query - so this fires far more requests than a normal run.
+- `--rate-limit N` - cap outbound requests/sec (feed fetches + article extraction) to this float. Defaults to `2.0` - a polite pace against the free, unauthenticated sites and Bing searches this hits, especially relevant for `--historical-range`'s much higher request volume. Pass `0` to disable.
 
 Re-run with different flags as often as you want - nothing it does is destructive, and the "seen" file just means you're not re-paying for articles you already classified in an earlier run.
 
@@ -52,7 +54,8 @@ One gap worth knowing: the local `--seen-file` doesn't distinguish "classified" 
 
 ## Deploying
 
-`sam deploy --guided` from this directory, after completing the one-time bootstrap (creating the `news-data` branch, and storing a GitHub PAT + Anthropic API key in SSM Parameter Store - see `template.yaml`'s `Parameters` section for the expected parameter names).
+`./deploy.sh` from this directory, after completing the one-time bootstrap (creating the `news-data` branch, and storing a GitHub PAT + Anthropic API key in SSM Parameter Store - see `template.yaml`'s `Parameters` section for the expected parameter names).
+It clears out any `__pycache__`/`*.pyc` under `function/` (stray bytecode compiled for local dev under a different Python version than the Lambda runtime would otherwise get bundled into the deployed zip) and then runs `sam build && sam deploy` - `--guided` the first time, so it can prompt for and save deploy config to `samconfig.toml`, and plain `sam deploy` on subsequent runs.
 
 ## AWS console links
 

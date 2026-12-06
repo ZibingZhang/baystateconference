@@ -20,11 +20,22 @@ Reads ANTHROPIC_API_KEY (and, with --publish, GITHUB_TOKEN) from a .env
 file in this directory if one exists (see .env.example), so you don't have
 to pass them on the command line every time.
 
+Pass --historical-range {day,week,month} to backfill older articles than
+a 30-minute poll would ever see: it forces every feed in feeds.yaml onto
+a date-bounded Bing News search (see function/feed_sources.py), even
+outlets that normally use their own RSS feed - a publisher's own feed is
+just "latest N items" and can't reach back further than that. This fires
+far more requests than a normal run (one per BSC town/keyword per
+outlet, not one combined query - see feed_sources.py's
+_historical_bing_urls for why), so --rate-limit's default matters more
+here than for a normal run.
+
 Usage:
     ./local_run.py                     # reads ANTHROPIC_API_KEY from .env
     ANTHROPIC_API_KEY=sk-... ./local_run.py --limit 5   # or pass it directly; stops after 5 articles reach the Haiku call, to bound API spend
     ./local_run.py --no-llm                             # skip the Haiku call entirely; treats every keyword match as "relevant" so you can sanity-check feed fetching/extraction/keyword-matching for free
     ./local_run.py --publish --limit 3                  # also commits confirmed matches to news-data on GitHub (needs GITHUB_TOKEN); incompatible with --no-llm
+    ./local_run.py --historical-range week --publish     # backfill the past week via Bing search, publishing confirmed matches
     rm .local_run_seen.json                             # start over - re-process everything on the next run
 """
 from __future__ import annotations
@@ -44,6 +55,7 @@ from dotenv import load_dotenv
 sys.path.insert(0, str(Path(__file__).resolve().parent / "function"))
 
 import github_publish
+from feed_sources import HISTORICAL_RANGES
 from lambda_function import run_pipeline
 from relevance import RelevanceResult
 
@@ -69,6 +81,19 @@ def main() -> None:
         "--publish",
         action="store_true",
         help="Actually commit confirmed matches to the news-data branch on GitHub (needs GITHUB_TOKEN). Off by default.",
+    )
+    parser.add_argument(
+        "--historical-range",
+        choices=list(HISTORICAL_RANGES),
+        default=None,
+        help="Backfill older articles via a date-bounded Bing News search instead of each outlet's own feed. Off by default.",
+    )
+    parser.add_argument(
+        "--rate-limit",
+        type=float,
+        default=2.0,
+        help="Max outbound requests/sec (feed fetches + article extraction) - polite default for the free, "
+        "unauthenticated sites and Bing searches this hits. Pass 0 to disable.",
     )
     args = parser.parse_args()
 
@@ -103,18 +128,20 @@ def main() -> None:
         # partway through still keeps whatever it already paid Haiku for.
         seen_path.write_text(json.dumps(seen, indent=2))
 
-    def check_relevance(article_text: str, matched_schools: list[str]) -> RelevanceResult:
+    def check_relevance(article_text: str, matched_schools: list[str], sports: list[str]) -> RelevanceResult:
         if client is None:
             return RelevanceResult(relevant=True, schools=matched_schools, sports=[], summary="(skipped - --no-llm)")
         from relevance import assess_relevance
 
-        return assess_relevance(client, article_text, matched_schools)
+        return assess_relevance(client, article_text, matched_schools, sports)
 
     published = run_pipeline(
         is_seen=lambda url: url in seen,
         mark_seen=mark_seen,
         check_relevance=check_relevance,
         max_relevance_calls=args.limit,
+        historical_range=args.historical_range,
+        rate_limit=args.rate_limit,
     )
 
     print(f"\n{len(published)} article(s) would be published:\n")

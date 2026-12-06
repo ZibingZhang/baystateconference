@@ -1,52 +1,77 @@
-# RSS feeds polled every 30 minutes by lambda_function.py, looking for
-# articles about Bay State Conference school sports. Add/remove feeds here
-# and redeploy (sam deploy) to take effect - same "commit the config,
-# redeploy to change it" approach as arbiterlive/arbiter_schedule.py's
-# hardcoded SCHOOL_ENTITY_IDS.
+# Each entry names an outlet's site domain and, if it has its own RSS
+# feed(s), lists them under `rss` - lambda_function.py polls those
+# directly. An outlet with no `rss` key (or an empty list) gets a Bing
+# News `site:` search feed built at runtime instead (see
+# feed_sources.py's _bing_url()) - Bing wraps each link in a
+# bing.com/news/apiclick redirect carrying the real URL as a plain `url`
+# query param, which lambda_function.py's _resolve_link() unwraps.
+#
+# local_run.py's --historical-range flag forces EVERY outlet onto the
+# Bing path instead, date-bounded via Bing's qft=interval filter - a
+# publisher's own feed is just "latest N items" and can't reach back
+# further than that, but Bing is a real search index, so date-bounding it
+# is how you backfill (see feed_sources.py's HISTORICAL_RANGES).
+#
+# Google News RSS was considered instead of Bing, but its links encode
+# the real URL in an opaque token that only resolves via
+# reverse-engineered, unofficial decoding - too much maintenance liability
+# for a hobby project. Bing exposes the real URL directly.
 #
 # These feeds mix in plenty of non-sports (and non-BSC) content - that's
 # expected and fine, since lambda_function.py's keyword + LLM relevance
 # pass is what actually narrows this down, not the feed itself.
 feeds:
-  # Patch.com per-town feeds, one per BSC town - already the outlet's own
-  # feed, so _resolve_link() passes these through unchanged.
-  - "https://patch.com/feeds/aol/massachusetts/braintree"
-  - "https://patch.com/feeds/aol/massachusetts/brookline"
-  - "https://patch.com/feeds/aol/massachusetts/framingham"
-  - "https://patch.com/feeds/aol/massachusetts/milton"
-  - "https://patch.com/feeds/aol/massachusetts/natick"
-  - "https://patch.com/feeds/aol/massachusetts/needham"
-  - "https://patch.com/feeds/aol/massachusetts/newton"
-  - "https://patch.com/feeds/aol/massachusetts/walpole"
-  - "https://patch.com/feeds/aol/massachusetts/wellesley"
-  - "https://patch.com/feeds/aol/massachusetts/weymouth"
+  # Patch.com per-town feeds, one per BSC town.
+  - site: patch.com
+    rss:
+      - "https://patch.com/feeds/aol/massachusetts/braintree"
+      - "https://patch.com/feeds/aol/massachusetts/brookline"
+      - "https://patch.com/feeds/aol/massachusetts/framingham"
+      - "https://patch.com/feeds/aol/massachusetts/milton"
+      - "https://patch.com/feeds/aol/massachusetts/natick"
+      - "https://patch.com/feeds/aol/massachusetts/needham"
+      - "https://patch.com/feeds/aol/massachusetts/newton"
+      - "https://patch.com/feeds/aol/massachusetts/walpole"
+      - "https://patch.com/feeds/aol/massachusetts/wellesley"
+      - "https://patch.com/feeds/aol/massachusetts/weymouth"
 
   # Hometown Weekly - covers Needham, Wellesley, Walpole, Westwood,
   # Medfield, and Dover (Needham/Wellesley/Walpole overlap with the BSC).
-  - "http://www.hometownweekly.net/feed/"
+  - site: hometownweekly.net
+    rss:
+      - "http://www.hometownweekly.net/feed/"
 
   # More hyperlocal outlets, same model as Hometown Weekly above. No
   # equivalent for Braintree/Framingham/Weymouth: Framingham's site is
   # Cloudflare-blocked, and Braintree/Weymouth's only option (Town Brief)
   # is AI-drafted, not independently reported.
-  - "https://brookline.news/feed/"
-  - "https://miltonscene.com/feed/"
-  - "https://natickreport.com/feed/"
-  - "https://www.newtonbeacon.org/feed/"
-  - "https://www.figcitynews.com/feed/"
+  - site: brookline.news
+    rss:
+      - "https://brookline.news/feed/"
+  - site: miltonscene.com
+    rss:
+      - "https://miltonscene.com/feed/"
+  - site: natickreport.com
+    rss:
+      - "https://natickreport.com/feed/"
+  - site: newtonbeacon.org
+    rss:
+      - "https://www.newtonbeacon.org/feed/"
+  - site: figcitynews.com
+    rss:
+      - "https://www.figcitynews.com/feed/"
 
-  # Outlets below have no RSS feed of their own, so these are per-outlet
-  # Bing News `site:` search feeds scoped to the BSC towns instead. Bing
-  # wraps each link in a bing.com/news/apiclick redirect carrying the real
-  # URL as a plain `url` param - _resolve_link() unwraps it.
-  #
-  # Google News RSS was considered instead, but its links encode the real
-  # URL in an opaque token that only resolves via reverse-engineered,
-  # unofficial decoding - too much maintenance liability for a hobby
-  # project. Bing exposes the real URL directly, so it's used here.
-  - "https://www.bing.com/news/search?q=site%3Awickedlocal.com+%28Braintree+OR+Brookline+OR+Framingham+OR+Milton+OR+Natick+OR+Needham+OR+Newton+OR+Walpole+OR+Wellesley+OR+Weymouth+OR+%22Bay+State+Conference%22%29&format=RSS"
-  - "https://www.bing.com/news/search?q=site%3Ametrowestdailynews.com+%28Braintree+OR+Brookline+OR+Framingham+OR+Milton+OR+Natick+OR+Needham+OR+Newton+OR+Walpole+OR+Wellesley+OR+Weymouth+OR+%22Bay+State+Conference%22%29&format=RSS"
-  - "https://www.bing.com/news/search?q=site%3Abostonherald.com+%28Braintree+OR+Brookline+OR+Framingham+OR+Milton+OR+Natick+OR+Needham+OR+Newton+OR+Walpole+OR+Wellesley+OR+Weymouth+OR+%22Bay+State+Conference%22%29&format=RSS"
-  - "https://www.bing.com/news/search?q=site%3Abostonglobe.com+%28Braintree+OR+Brookline+OR+Framingham+OR+Milton+OR+Natick+OR+Needham+OR+Newton+OR+Walpole+OR+Wellesley+OR+Weymouth+OR+%22Bay+State+Conference%22%29&format=RSS"
-  - "https://www.bing.com/news/search?q=site%3Aneedhamlocal.org+%28Braintree+OR+Brookline+OR+Framingham+OR+Milton+OR+Natick+OR+Needham+OR+Newton+OR+Walpole+OR+Wellesley+OR+Weymouth+OR+%22Bay+State+Conference%22%29&format=RSS"
-  - "https://www.bing.com/news/search?q=site%3Aneedhamobserver.com+%28Braintree+OR+Brookline+OR+Framingham+OR+Milton+OR+Natick+OR+Needham+OR+Newton+OR+Walpole+OR+Wellesley+OR+Weymouth+OR+%22Bay+State+Conference%22%29&format=RSS"
+  # Statewide MA high school sports desk - not BSC-scoped at all (covers
+  # every MIAA school), but that's fine: it's already 100% sports content,
+  # and the keyword pass still does the actual BSC-school narrowing.
+  - site: masslive.com
+    rss:
+      - "https://www.masslive.com/arc/outboundfeeds/rss/category/highschoolsports/"
+
+  # No RSS feed of their own - always resolved to a Bing News search feed.
+  - site: wickedlocal.com
+  - site: metrowestdailynews.com
+  - site: bostonherald.com
+  - site: bostonglobe.com
+  - site: needhamlocal.org
+  - site: needhamobserver.com

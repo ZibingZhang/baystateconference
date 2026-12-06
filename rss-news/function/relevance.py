@@ -21,42 +21,50 @@ import yaml
 # "BSC", not just the ten that actually are.
 SCHOOLS_YAML_URL = "https://raw.githubusercontent.com/ZibingZhang/baystateconference/master/jekyll/_data/schools.yaml"
 
+# The site's own sport list (/sports/) - sport names reported here are
+# constrained (via _relevance_schema's enum, below) to exactly these titles,
+# genderless (e.g. "Soccer", never "Boys Soccer"/"Girls Soccer") since
+# that's how the site itself categorizes a sport.
+SPORTS_YAML_URL = "https://raw.githubusercontent.com/ZibingZhang/baystateconference/master/jekyll/_data/sports.yaml"
+
 # Phrases that indicate conference-wide coverage (e.g. a BSC standings
 # roundup) even when no single school is named.
 LEAGUE_KEYWORDS = ["Bay State Conference", "Bay State League"]
 
 MODEL = "claude-haiku-4-5"
 
-RELEVANCE_SCHEMA = {
-    "type": "object",
-    "properties": {
-        "relevant": {
-            "type": "boolean",
-            "description": (
-                "True only if the article is substantively about one of the named "
-                "schools' sports teams or athletes (a game, a season, a player) - "
-                "not an incidental mention (e.g. a school named only as a town "
-                "landmark, or in an unrelated context)."
-            ),
+
+def _relevance_schema(matched_schools: list[str], sports: list[str]) -> dict:
+    return {
+        "type": "object",
+        "properties": {
+            "relevant": {
+                "type": "boolean",
+                "description": (
+                    "True only if the article is substantively about one of the named "
+                    "schools' sports teams or athletes (a game, a season, a player) - "
+                    "not an incidental mention (e.g. a school named only as a town "
+                    "landmark, or in an unrelated context)."
+                ),
+            },
+            "schools": {
+                "type": "array",
+                "items": {"type": "string", "enum": matched_schools},
+                "description": "Which of the named Bay State Conference school(s) the article is actually about - a subset of the schools named in the prompt.",
+            },
+            "sports": {
+                "type": "array",
+                "items": {"type": "string", "enum": sports},
+                "description": "Every sport the article covers - a single article can cover more than one (e.g. a multi-sport roundup). Empty if not sports-specific.",
+            },
+            "summary": {
+                "type": "string",
+                "description": "One sentence summarizing the article, for a conference news feed.",
+            },
         },
-        "schools": {
-            "type": "array",
-            "items": {"type": "string"},
-            "description": "Which of the named Bay State Conference school(s) the article is actually about.",
-        },
-        "sports": {
-            "type": "array",
-            "items": {"type": "string"},
-            "description": "Every sport the article covers, in title case (e.g. 'Girls Basketball') - a single article can cover more than one (e.g. a multi-sport roundup). Empty if not sports-specific.",
-        },
-        "summary": {
-            "type": "string",
-            "description": "One sentence summarizing the article, for a conference news feed.",
-        },
-    },
-    "required": ["relevant", "schools", "sports", "summary"],
-    "additionalProperties": False,
-}
+        "required": ["relevant", "schools", "sports", "summary"],
+        "additionalProperties": False,
+    }
 
 
 @dataclass
@@ -72,6 +80,12 @@ def load_schools() -> list[dict]:
     resp.raise_for_status()
     schools = yaml.safe_load(resp.text)
     return [school for school in schools if school.get("school-name")]
+
+
+def load_sports() -> list[str]:
+    resp = requests.get(SPORTS_YAML_URL, timeout=15)
+    resp.raise_for_status()
+    return [sport["title"] for sport in yaml.safe_load(resp.text)]
 
 
 def keyword_match(text: str, schools: list[dict]) -> list[str]:
@@ -96,12 +110,12 @@ def keyword_match(text: str, schools: list[dict]) -> list[str]:
 
 
 def assess_relevance(
-    client: anthropic.Anthropic, article_text: str, matched_schools: list[str]
+    client: anthropic.Anthropic, article_text: str, matched_schools: list[str], sports: list[str]
 ) -> RelevanceResult:
     response = client.messages.create(
         model=MODEL,
         max_tokens=512,
-        output_config={"format": {"type": "json_schema", "schema": RELEVANCE_SCHEMA}},
+        output_config={"format": {"type": "json_schema", "schema": _relevance_schema(matched_schools, sports)}},
         messages=[
             {
                 "role": "user",
