@@ -31,11 +31,14 @@ on:
     - cron: "10 4 * 3-10 *" # midnight EDT, Mar-Oct
     - cron: "10 5 * 11,12,1,2 *" # midnight EST, Nov-Feb
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
+# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages.
+# actions: read lets the build job query the Fetch Schedule Data workflow's
+# run history (see the "Get last schedule fetch time" step below).
 permissions:
   contents: read
   pages: write
   id-token: write
+  actions: read
 
 # Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
 # However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
@@ -80,6 +83,26 @@ jobs:
       - name: Build championship entries
         working-directory: championshipentries
         run: npm run build
+      # Surfaces when the data actually last refreshed, not just when this
+      # build ran (see _includes/todays-games.html) - a build triggered by
+      # an unrelated push, or by the schedule backstop after a failed
+      # fetch, can succeed on stale games.csv while still carrying today's
+      # site.time, which would hide that staleness. Queries the API
+      # directly instead of having fetch-schedule.yaml stamp a timestamp
+      # file on the schedule-data branch, since that branch intentionally
+      # only gets a commit when games.csv actually changes (see that
+      # workflow) - a timestamp changes every run and would force a commit
+      # every day, defeating that.
+      - name: Get last schedule fetch time
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          last_run=$(gh api "repos/${{ github.repository }}/actions/workflows/fetch-schedule.yaml/runs" \
+            --jq '[.workflow_runs[] | select(.conclusion == "success")] | first | .run_started_at')
+          mkdir -p jekyll/_data/schedule
+          echo "last_fetch_at: $last_run" > jekyll/_data/schedule/fetch_status.yml
+
       # Pulls in the CSV published by fetch-schedule.yaml's `schedule-data`
       # branch (see that workflow). continue-on-error covers the case where
       # no fetch has ever succeeded yet and the branch doesn't exist, in
