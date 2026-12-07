@@ -63,6 +63,21 @@ def _put_file(github_token: str, path: str, data: Any, sha: str | None, message:
     resp.raise_for_status()
 
 
+def _sorted_shard(shard: list[dict]) -> list[dict]:
+    """Newest `published` date first, then alphabetically (A-Z) by
+    `title` within a given date - keeps the shard readable as a
+    changelog instead of ordered by whatever order the pipeline happened
+    to process feeds in.
+
+    Two stable passes rather than one `reverse=True` sort on a combined
+    key: `reverse=True` would flip title to Z-A along with the date,
+    since both ends of a single key tuple get reversed together. Sorting
+    ascending by title first, then stably re-sorting descending by date,
+    keeps the title order Python's sort already guarantees stable."""
+    by_title = sorted(shard, key=lambda article: article.get("title", "").casefold())
+    return sorted(by_title, key=lambda article: article.get("published", ""), reverse=True)
+
+
 def publish_articles(github_token: str, articles: list[dict]) -> list[dict]:
     """Appends `articles` to the shard for each article's own `published`
     month (not when the pipeline happened to pick it up - a `--historical-
@@ -70,6 +85,13 @@ def publish_articles(github_token: str, articles: list[dict]) -> list[dict]:
     several different months in one run), creating a shard - and adding
     its key to index.json - the first time a given month is seen. Returns
     the subset actually appended.
+
+    The merged shard is re-sorted (newest `published` first, then
+    alphabetically by `title` within a date) before writing, so the file
+    itself reads in a sensible order rather than in pipeline-processing
+    order - `news-feed.js` re-sorts at render time anyway, but keeping the
+    source file ordered too makes it legible when browsed directly on
+    GitHub.
 
     Strictly additive: an incoming article whose `url` already exists in
     its shard is skipped, never used to overwrite or remove anything
@@ -105,7 +127,7 @@ def publish_articles(github_token: str, articles: list[dict]) -> list[dict]:
         if not shard_new_articles:
             continue
 
-        shard = shard + shard_new_articles
+        shard = _sorted_shard(shard + shard_new_articles)
         _put_file(
             github_token, shard_path, shard, shard_sha, f"Add {len(shard_new_articles)} article(s) to {shard_key}"
         )
