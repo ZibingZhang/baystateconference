@@ -1,20 +1,5 @@
 [
   {
-    "title": "Milton sports roundup: football routs Braintree 52-0, Jayden Dubois tops 1,000 yards (Nov. 23-29, 2026)",
-    "url": "https://www.miltonscene.com/2026/12/milton-sports-roundup-football-routs-braintree-52-0-jayden-dubois-tops-1000-yards-nov-23-29-2026/",
-    "source": "The Milton Scene",
-    "published": "2026-12-03",
-    "added": "2026-12-07T12:14:37.218528+00:00",
-    "summary": "Milton High School's football team defeated Braintree High School 52-0, with senior Jayden Dubois surpassing 1,000 rushing yards for the season.",
-    "schools": [
-      "Milton High School",
-      "Braintree High School"
-    ],
-    "sports": [
-      "Football"
-    ]
-  },
-  {
     "title": "Top 10 most popular Milton Scene stories: Nov. 29-Dec. 5, 2026",
     "url": "https://www.miltonscene.com/2026/12/top-10-most-popular-milton-scene-stories-nov-29-dec-5-2026/",
     "source": "The Milton Scene",
@@ -138,6 +123,21 @@
     "summary": "Walpole High School will face Tewksbury in the Division 4 Super Bowl state championship game, marking the third time these programs have met in a state title matchup.",
     "schools": [
       "Walpole High School"
+    ],
+    "sports": [
+      "Football"
+    ]
+  },
+  {
+    "title": "Milton sports roundup: football routs Braintree 52-0, Jayden Dubois tops 1,000 yards (Nov. 23-29, 2026)",
+    "url": "https://www.miltonscene.com/2026/12/milton-sports-roundup-football-routs-braintree-52-0-jayden-dubois-tops-1000-yards-nov-23-29-2026/",
+    "source": "The Milton Scene",
+    "published": "2026-12-03",
+    "added": "2026-12-07T12:14:37.218528+00:00",
+    "summary": "Milton High School's football team defeated Braintree High School 52-0, with senior Jayden Dubois surpassing 1,000 rushing yards for the season.",
+    "schools": [
+      "Milton High School",
+      "Braintree High School"
     ],
     "sports": [
       "Football"
