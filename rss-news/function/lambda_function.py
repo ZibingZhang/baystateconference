@@ -187,6 +187,16 @@ def run_pipeline(
             limiter.wait()
             article_text = extract_article_text(url)
             if not article_text:
+                # Gannett outlets (wickedlocal.com, metrowestdailynews.com -
+                # both Bing-News-search-only, see feeds.yaml) block
+                # trafilatura's fetch outright, so this always fails for
+                # them. Falling back to the feed entry's own title+summary
+                # (already in hand from the poll, no extra request) still
+                # gives keyword_match/assess_relevance something to work
+                # with, instead of silently losing every candidate from
+                # those outlets.
+                article_text = f"{entry.get('title', '')}. {entry.get('summary', '')}".strip(". ")
+            if not article_text:
                 mark_seen(url, "extract_failed")
                 continue
 
