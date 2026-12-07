@@ -16,16 +16,16 @@
   filter-chip value lists come from _plugins/todays_games_generator.rb, since
   Liquid alone can't do the multi-key custom-order sort this list needs.
 
-  The "Updated ..." line shows when arbiterlive's fetch last actually ran,
-  not when the site was built - a build can succeed on stale data (fetch
-  failed, or this build was triggered by an unrelated push) and still carry
-  today's site.time, which would hide that staleness. jekyll.yaml's build
-  job queries the GitHub API for Fetch Schedule Data's last successful run
-  and writes it to _data/schedule/fetch_status.yml. That file only exists
-  in that production build, so a non-production build (`jekyll serve`,
-  where there's no stale-data risk since you just ran arbiter_schedule.py
-  yourself if you wanted fresh data) falls back to showing site.time
-  instead of omitting the line entirely.
+  The heading's title attribute shows when arbiterlive's fetch last actually
+  ran, not when the site was built - a build can succeed on stale data
+  (fetch failed, or this build was triggered by an unrelated push) and still
+  carry today's site.time, which would hide that staleness. jekyll.yaml's
+  build job queries the GitHub API for Fetch Schedule Data's last
+  successful run and writes it to _data/schedule/fetch_status.yml. That
+  file only exists in that production build, so a non-production build
+  (`jekyll serve`, where there's no stale-data risk since you just ran
+  arbiter_schedule.py yourself if you wanted fresh data) falls back to
+  showing site.time instead of omitting the title entirely.
 
   Usage: {% include todays-games.html %}
          {% include todays-games.html all_levels=true %}
@@ -47,12 +47,14 @@
 {%- assign empty_message = "No varsity games scheduled today." -%}
 {%- assign colspan = "5" -%}
 {%- endif -%}
-<h2>{{ heading }}</h2>
-<p class="schedule-legend">{%- if last_fetch_at -%}
-Updated {{ last_fetch_at | date: "%B %-d, %Y" }} &middot;
+{%- assign refresh_date = nil -%}
+{%- if last_fetch_at -%}
+{%- assign refresh_date = last_fetch_at | date: "%B %-d, %Y" -%}
 {%- elsif jekyll.environment != "production" -%}
-Updated {{ site.time | date: "%B %-d, %Y" }} &middot;
-{%- endif %} &#8224; Home team</p>
+{%- assign refresh_date = site.time | date: "%B %-d, %Y" -%}
+{%- endif -%}
+<h2{% if refresh_date %} title="Data refreshed {{ refresh_date }}"{% endif %}>{{ heading }}</h2>
+<p class="schedule-legend">&#8224; Home team</p>
 {%- if todays_games.size > 0 -%}
 {%- include schedule-filter.html attr="sport" values=todays_sports label="Filter by sport" -%}
 {%- include schedule-filter.html attr="school" values=todays_schools label="Filter by school" -%}
