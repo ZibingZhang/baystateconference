@@ -124,9 +124,22 @@ function initNewsFeed(container) {
   let loadedShardIndex = -1;
   let loadedArticles = [];
 
-  // Shards are one per month, so loading this many up front gets the last
-  // few months of articles before the user has to click "Load more".
-  const initialShardCount = 3;
+  // Shards are monthly but sparse (a dead month can hold zero articles,
+  // a lively one 40+), so sizing the initial load - and each "Load more" -
+  // by shard count would make the first screen wildly inconsistent.
+  // Instead both pull in shards (always at least one) until they've added
+  // 25+ articles or there's nothing left to load.
+  const minArticlesPerLoadMore = 25;
+
+  async function loadShardsUntilEnough() {
+    const articlesBefore = loadedArticles.length;
+    do {
+      await loadNextShard();
+    } while (
+      loadedShardIndex < shardKeys.length - 1 &&
+      loadedArticles.length - articlesBefore < minArticlesPerLoadMore
+    );
+  }
 
   // Rebuilds the filter dropdowns from whatever's loaded so far, since
   // older shards can introduce schools/sports not present in the newest
@@ -217,9 +230,7 @@ function initNewsFeed(container) {
         cache: "no-store",
       });
       shardKeys = Array.isArray(index.shards) ? index.shards : [];
-      for (let i = 0; i < initialShardCount && loadedShardIndex < shardKeys.length - 1; i += 1) {
-        await loadNextShard();
-      }
+      await loadShardsUntilEnough();
 
       if (loading) loading.hidden = true;
       populateFilterOptions();
@@ -230,24 +241,32 @@ function initNewsFeed(container) {
     }
   }
 
-  // Shards are monthly, and a slow month can hold a handful of articles,
-  // so one click keeps pulling in shards (always at least one) until
-  // it's added 25+ articles or there's nothing left to load.
-  const minArticlesPerLoadMore = 25;
+  // Swaps the button's label for the same spinner+text pattern as the
+  // page-level loading indicator, so a slow shard fetch doesn't look like
+  // the click did nothing.
+  function setLoadMoreBtnLoading(isLoading) {
+    loadMoreBtn.disabled = isLoading;
+    loadMoreBtn.innerHTML = "";
+    if (!isLoading) {
+      loadMoreBtn.textContent = "Load more";
+      return;
+    }
+    const icon = document.createElement("span");
+    icon.className = "material-symbols-outlined icon-spin";
+    icon.setAttribute("aria-hidden", "true");
+    icon.textContent = "progress_activity";
+    const label = document.createElement("span");
+    label.textContent = "Loading…";
+    loadMoreBtn.append(icon, label);
+  }
 
   if (loadMoreBtn) {
     loadMoreBtn.addEventListener("click", async () => {
-      loadMoreBtn.disabled = true;
-      const articlesBefore = loadedArticles.length;
-      do {
-        await loadNextShard();
-      } while (
-        loadedShardIndex < shardKeys.length - 1 &&
-        loadedArticles.length - articlesBefore < minArticlesPerLoadMore
-      );
+      setLoadMoreBtnLoading(true);
+      await loadShardsUntilEnough();
       populateFilterOptions();
       render();
-      loadMoreBtn.disabled = false;
+      setLoadMoreBtnLoading(false);
     });
   }
 

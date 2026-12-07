@@ -2086,18 +2086,25 @@ article.post:has(table) {
 }
 
 .news-feed-load-more {
+  align-items: center;
   background-color: $background-color;
   border: none;
   border-top: 1px solid $border-color-01;
   color: $link-base-color;
   cursor: pointer;
-  display: block;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
   padding: $panel-row-padding;
-  text-align: center;
   width: 100%;
 
-  &:hover {
+  &:hover:not(:disabled) {
     background-color: $code-background-color;
+  }
+
+  &:disabled {
+    color: $brand-color-dimmed;
+    cursor: default;
   }
 
   &[hidden] {
