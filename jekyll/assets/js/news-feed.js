@@ -11,8 +11,8 @@ function newsFeedRawUrl(root, path) {
   return `${root.replace(/\/+$/, "")}/${path}`;
 }
 
-async function fetchNewsFeedJson(url) {
-  const response = await fetch(url);
+async function fetchNewsFeedJson(url, options) {
+  const response = await fetch(url, options);
   if (!response.ok) throw new Error(`Request failed with status ${response.status}`);
   return response.json();
 }
@@ -187,12 +187,22 @@ function initNewsFeed(container) {
   // listed in index.json but 404s (e.g. a race with the Lambda's own
   // two-file commit) is skipped rather than blocking everything already
   // loaded.
+  //
+  // Shard keys are newest-first, so index 0 is the current month's shard -
+  // the one the Lambda is still appending to every 30 minutes. That one
+  // bypasses the HTTP cache so new articles show up without a reload;
+  // every older shard is done being written to, so the browser's normal
+  // caching is fine (and saves a request on repeat visits).
   async function loadNextShard() {
     if (loadedShardIndex >= shardKeys.length - 1) return;
     loadedShardIndex += 1;
     const shardKey = shardKeys[loadedShardIndex];
+    const options = loadedShardIndex === 0 ? { cache: "no-store" } : undefined;
     try {
-      const shardArticles = await fetchNewsFeedJson(newsFeedRawUrl(rawRoot, `resources/news/${shardKey}.json`));
+      const shardArticles = await fetchNewsFeedJson(
+        newsFeedRawUrl(rawRoot, `resources/news/${shardKey}.json`),
+        options,
+      );
       loadedArticles = loadedArticles.concat(shardArticles);
     } catch {
       // leave loadedShardIndex advanced so "Load more" doesn't retry it forever
@@ -201,7 +211,11 @@ function initNewsFeed(container) {
 
   async function init() {
     try {
-      const index = await fetchNewsFeedJson(newsFeedRawUrl(rawRoot, "resources/news/index.json"));
+      // index.json itself must never be cached - it's how the client
+      // learns a new monthly shard exists.
+      const index = await fetchNewsFeedJson(newsFeedRawUrl(rawRoot, "resources/news/index.json"), {
+        cache: "no-store",
+      });
       shardKeys = Array.isArray(index.shards) ? index.shards : [];
       for (let i = 0; i < initialShardCount && loadedShardIndex < shardKeys.length - 1; i += 1) {
         await loadNextShard();
