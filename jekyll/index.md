@@ -3,15 +3,15 @@ layout: page
 title: Bay State Conference
 permalink: /
 home_cards:
-  - title: News
-    icon: newspaper
-    url: /news/
   - title: Schools
     icon: school
     url: /schools/
   - title: Sports
     icon: sports
     url: /sports/
+  - title: News
+    icon: newspaper
+    url: /news/
   - title: Schedules
     icon: calendar_month
     url: /schedules/
