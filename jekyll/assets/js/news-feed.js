@@ -230,10 +230,21 @@ function initNewsFeed(container) {
     }
   }
 
+  // Shards are monthly, and a slow month can hold a handful of articles,
+  // so one click keeps pulling in shards (always at least one) until
+  // it's added 25+ articles or there's nothing left to load.
+  const minArticlesPerLoadMore = 25;
+
   if (loadMoreBtn) {
     loadMoreBtn.addEventListener("click", async () => {
       loadMoreBtn.disabled = true;
-      await loadNextShard();
+      const articlesBefore = loadedArticles.length;
+      do {
+        await loadNextShard();
+      } while (
+        loadedShardIndex < shardKeys.length - 1 &&
+        loadedArticles.length - articlesBefore < minArticlesPerLoadMore
+      );
       populateFilterOptions();
       render();
       loadMoreBtn.disabled = false;
