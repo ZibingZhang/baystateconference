@@ -1,5 +1,9 @@
 {
   "files": [{
+    "name": "News Archive",
+    "url": "/news/archive/"
+  },
+  {
     "name": "Sport Specific Archives",
     "files": [
       {

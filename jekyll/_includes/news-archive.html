@@ -1,0 +1,46 @@
+{%- comment -%}
+  Renders the Bay State Conference news archive browser (/news/archive/) -
+  lets the visitor drill down by year, then by month, fetching only the
+  shard for whichever month is actually opened. Fetched client-side
+  straight from the `news-data` branch's resources/news/ JSON (see
+  rss-news/ and the repo's CLAUDE.md) - nothing here is baked in at Jekyll
+  build time, so new articles show up without a site rebuild.
+
+  Deliberately independent of news-feed.html's mode="archive" (the flat,
+  filterable, "Load more" list on /news/ itself, see assets/js/news-feed.js)
+  rather than sharing code with it - this is an additional way to browse
+  the same data, not a replacement.
+
+  Usage: {% include news-archive.html %}
+{%- endcomment -%}
+<div class="news-archive" data-repo-raw-root="https://raw.githubusercontent.com/ZibingZhang/baystateconference/news-data">
+  <div class="news-archive-filters" hidden>
+    <label>
+      School
+      <select class="news-archive-filter-school">
+        <option value="">All schools</option>
+      </select>
+    </label>
+    <label>
+      Sport
+      <select class="news-archive-filter-sport">
+        <option value="">All sports</option>
+      </select>
+    </label>
+    <label>
+      Source
+      <select class="news-archive-filter-source">
+        <option value="">All sources</option>
+      </select>
+    </label>
+  </div>
+  <div class="news-archive-loading loading-indicator file-browser-loading">
+    <span class="material-symbols-outlined icon-spin" aria-hidden="true">progress_activity</span>
+    <span>Loading news…</span>
+  </div>
+  <ul class="news-archive-list directory-tree" hidden></ul>
+  <p class="news-archive-empty file-browser-empty" hidden>No articles yet.</p>
+  <p class="news-archive-error file-browser-error" hidden>Unable to load the news archive. Please try again later.</p>
+</div>
+
+<script src="{{ '/assets/js/news-archive.js' | relative_url }}" defer></script>

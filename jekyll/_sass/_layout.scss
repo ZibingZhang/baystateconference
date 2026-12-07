@@ -2105,6 +2105,97 @@ article.post:has(table) {
   }
 }
 
+// News archive browser (/news/archive/) - browses resources/news/ by year,
+// then by month; a separate, independent way to browse the same data as
+// the .news-feed widget/archive above. See assets/js/news-archive.js. Nav
+// rows (years, months) reuse .directory-file/.file-browser-name/
+// .file-browser-item-count directly, with no CSS of their own; only the
+// article rows' layout and the filter controls need their own rules here,
+// mirrored from .news-feed-item*/.news-feed-filter* above.
+.news-archive {
+  @extend %bordered-panel;
+}
+
+.news-archive-filters {
+  @extend %panel-toolbar;
+  flex-wrap: wrap;
+  gap: 6px $spacing-unit;
+
+  // %panel-toolbar's own `display: flex` (an author style) otherwise beats
+  // the `[hidden]` attribute's UA-stylesheet `display: none`, since author
+  // rules always win ties with the UA stylesheet regardless of specificity.
+  &[hidden] {
+    display: none;
+  }
+
+  label {
+    align-items: center;
+    color: $brand-color-dimmed;
+    display: flex;
+    gap: 6px;
+    @include relative-font-size(0.9375);
+  }
+}
+
+.news-archive-filter-school,
+.news-archive-filter-sport,
+.news-archive-filter-source {
+  background-color: $background-color;
+  border: 1px solid $border-color-01;
+  border-radius: $radius-sm;
+  color: $text-color;
+  cursor: pointer;
+  font-family: inherit;
+  padding: 2px 6px;
+  @include relative-font-size(0.9375);
+
+  &:hover {
+    border-color: $brand-color-dimmed;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $brand-color-dimmed;
+    outline-offset: 1px;
+  }
+
+  option {
+    background-color: $background-color;
+    color: $text-color;
+  }
+}
+
+// Overrides .directory-file's single-line centering so the icon aligns
+// with the top of the stacked title/meta/summary lines below instead of
+// their vertical midpoint.
+.news-archive-item {
+  align-items: flex-start;
+
+  a {
+    align-items: flex-start;
+  }
+}
+
+.news-archive-item-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.news-archive-item-title {
+  color: $text-color;
+}
+
+.news-archive-item-meta {
+  color: $brand-color-dimmed;
+  @include relative-font-size(0.85);
+}
+
+.news-archive-item-summary {
+  color: $text-color;
+  @include relative-font-size(0.9375);
+}
+
 .directory-folder {
   > details > summary {
     align-items: center;
