@@ -157,28 +157,70 @@ function initNewsArchive(browser) {
   // Backs the filter <select> change handlers, which are wired once below
   // rather than re-bound on every month visited.
   let currentArticles = [];
+  // Filters from a URL a visitor landed on, applied once the open month's
+  // dropdowns have real options to match against (see showMonth) - unlike
+  // currentArticles, this is only ever set from parseLocationState() and
+  // consumed immediately after, never read back out.
+  let pendingFilterState = null;
+
+  // Reads live from the selects rather than being passed in, so every
+  // caller (breadcrumbs, year/month nav links, popstate) carries forward
+  // whatever's currently chosen without having to thread it through.
+  function currentFilterValues() {
+    return {
+      school: schoolSelect ? schoolSelect.value : "",
+      sport: sportSelect ? sportSelect.value : "",
+      source: sourceSelect ? sourceSelect.value : "",
+    };
+  }
 
   function pageHrefFor(year, shardKey) {
     const params = new URLSearchParams();
     if (year) params.set("year", year);
     if (shardKey) params.set("month", String(parseNewsArchiveShardKey(shardKey).month));
+    const { school, sport, source } = currentFilterValues();
+    if (school) params.set("school", school);
+    if (sport) params.set("sport", sport);
+    if (source) params.set("source", source);
     const query = params.toString();
     return query ? `${window.location.pathname}?${query}` : window.location.pathname;
   }
 
-  // Reads ?year=&month= from the URL, falling back to the top level when
-  // either is missing or doesn't match a real shard (e.g. hand-edited).
+  // Filter selections are mirrored to ?school=&sport=&source= via
+  // replaceState (see schedule-filter.js for the same pattern elsewhere on
+  // the site), merged onto whatever ?year=&month= is already there.
+  function syncFiltersToUrl() {
+    const params = new URLSearchParams(window.location.search);
+    const { school, sport, source } = currentFilterValues();
+    if (school) params.set("school", school);
+    else params.delete("school");
+    if (sport) params.set("sport", sport);
+    else params.delete("sport");
+    if (source) params.set("source", source);
+    else params.delete("source");
+    const query = params.toString();
+    window.history.replaceState(null, "", query ? `${window.location.pathname}?${query}` : window.location.pathname);
+  }
+
+  // Reads ?year=&month=&school=&sport=&source= from the URL, falling back
+  // to the top level when year/month is missing or doesn't match a real
+  // shard (e.g. hand-edited).
   function parseLocationState() {
     const params = new URLSearchParams(window.location.search);
+    const filters = {
+      school: params.get("school") || "",
+      sport: params.get("sport") || "",
+      source: params.get("source") || "",
+    };
     const year = params.get("year");
-    if (!year || !yearsByKey.has(year)) return { year: null, shardKey: null };
+    if (!year || !yearsByKey.has(year)) return { year: null, shardKey: null, filters };
 
     const monthParam = params.get("month");
-    if (!monthParam) return { year, shardKey: null };
+    if (!monthParam) return { year, shardKey: null, filters };
 
     const shardKey = `${year}-${String(Number(monthParam)).padStart(2, "0")}`;
     const monthExists = yearsByKey.get(year).some((m) => m.key === shardKey);
-    return { year, shardKey: monthExists ? shardKey : null };
+    return { year, shardKey: monthExists ? shardKey : null, filters };
   }
 
   // Mirrors file-browser.js's updateBreadcrumbs (same #breadcrumb-list/
@@ -393,6 +435,12 @@ function initNewsArchive(browser) {
     if (loading) loading.hidden = true;
     if (filters) filters.hidden = false;
     populateFilterOptions(currentArticles);
+    if (pendingFilterState) {
+      if (schoolSelect && pendingFilterState.school) schoolSelect.value = pendingFilterState.school;
+      if (sportSelect && pendingFilterState.sport) sportSelect.value = pendingFilterState.sport;
+      if (sourceSelect && pendingFilterState.source) sourceSelect.value = pendingFilterState.source;
+      pendingFilterState = null;
+    }
     renderArticles(currentArticles);
   }
 
@@ -414,14 +462,20 @@ function initNewsArchive(browser) {
     render();
   }
 
-  if (schoolSelect) schoolSelect.addEventListener("change", () => renderArticles(currentArticles));
-  if (sportSelect) sportSelect.addEventListener("change", () => renderArticles(currentArticles));
-  if (sourceSelect) sourceSelect.addEventListener("change", () => renderArticles(currentArticles));
+  function onFilterChange() {
+    renderArticles(currentArticles);
+    syncFiltersToUrl();
+  }
+
+  if (schoolSelect) schoolSelect.addEventListener("change", onFilterChange);
+  if (sportSelect) sportSelect.addEventListener("change", onFilterChange);
+  if (sourceSelect) sourceSelect.addEventListener("change", onFilterChange);
 
   window.addEventListener("popstate", () => {
     const state = parseLocationState();
     currentYear = state.year;
     currentShardKey = state.shardKey;
+    pendingFilterState = state.filters;
     render();
   });
 
@@ -435,6 +489,7 @@ function initNewsArchive(browser) {
       const state = parseLocationState();
       currentYear = state.year;
       currentShardKey = state.shardKey;
+      pendingFilterState = state.filters;
 
       if (loading) loading.hidden = true;
       render();

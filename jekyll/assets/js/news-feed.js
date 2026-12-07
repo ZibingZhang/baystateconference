@@ -38,6 +38,31 @@ function stripHighSchoolSuffix(name) {
   return name.replace(/\s+High School$/, "");
 }
 
+// Filter selections are mirrored to ?school=&sport=&source= via
+// replaceState (see schedule-filter.js for the same pattern elsewhere on
+// the site), so a filtered view can be bookmarked or shared.
+function parseNewsFeedFiltersFromLocation() {
+  const params = new URLSearchParams(window.location.search);
+  return {
+    school: params.get("school") || "",
+    sport: params.get("sport") || "",
+    source: params.get("source") || "",
+  };
+}
+
+function syncNewsFeedFiltersToUrl(school, sport, source) {
+  const params = new URLSearchParams(window.location.search);
+  if (school) params.set("school", school);
+  else params.delete("school");
+  if (sport) params.set("sport", sport);
+  else params.delete("sport");
+  if (source) params.set("source", source);
+  else params.delete("source");
+  const query = params.toString();
+  const url = window.location.pathname + (query ? `?${query}` : "") + window.location.hash;
+  window.history.replaceState(null, "", url);
+}
+
 function formatArticleDate(isoDate) {
   if (!isoDate) return "";
   // `published` is a bare YYYY-MM-DD (no time), which Date() parses as UTC
@@ -177,6 +202,25 @@ function initNewsFeed(container) {
     fillSelect(sourceSelect, sources, "All sources");
   }
 
+  // Applies ?school=&sport=&source= from the URL once the dropdowns have
+  // real options to match against - setting select.value before then has
+  // no effect, since only the "All" option exists yet. A value with no
+  // matching option (stale link, not yet loaded) is left as "All".
+  function applyFiltersFromLocation() {
+    const { school, sport, source } = parseNewsFeedFiltersFromLocation();
+    if (schoolSelect && school) schoolSelect.value = school;
+    if (sportSelect && sport) sportSelect.value = sport;
+    if (sourceSelect && source) sourceSelect.value = source;
+  }
+
+  function syncFiltersToUrl() {
+    syncNewsFeedFiltersToUrl(
+      schoolSelect ? schoolSelect.value : "",
+      sportSelect ? sportSelect.value : "",
+      sourceSelect ? sourceSelect.value : "",
+    );
+  }
+
   function render() {
     const school = schoolSelect ? schoolSelect.value : "";
     const sport = sportSelect ? sportSelect.value : "";
@@ -234,6 +278,7 @@ function initNewsFeed(container) {
 
       if (loading) loading.hidden = true;
       populateFilterOptions();
+      applyFiltersFromLocation();
       render();
     } catch {
       if (loading) loading.hidden = true;
@@ -270,9 +315,14 @@ function initNewsFeed(container) {
     });
   }
 
-  if (schoolSelect) schoolSelect.addEventListener("change", render);
-  if (sportSelect) sportSelect.addEventListener("change", render);
-  if (sourceSelect) sourceSelect.addEventListener("change", render);
+  function onFilterChange() {
+    render();
+    syncFiltersToUrl();
+  }
+
+  if (schoolSelect) schoolSelect.addEventListener("change", onFilterChange);
+  if (sportSelect) sportSelect.addEventListener("change", onFilterChange);
+  if (sourceSelect) sourceSelect.addEventListener("change", onFilterChange);
 
   init();
 }
