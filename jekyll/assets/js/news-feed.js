@@ -221,7 +221,7 @@ function initNewsFeed(container) {
     );
   }
 
-  function render() {
+  function getFilteredArticles() {
     const school = schoolSelect ? schoolSelect.value : "";
     const sport = sportSelect ? sportSelect.value : "";
     const source = sourceSelect ? sourceSelect.value : "";
@@ -231,6 +231,11 @@ function initNewsFeed(container) {
     if (sport) articles = articles.filter((article) => (article.sports || []).includes(sport));
     if (source) articles = articles.filter((article) => article.source === source);
     if (mode === "home") articles = articles.slice(0, limit);
+    return articles;
+  }
+
+  function render() {
+    const articles = getFilteredArticles();
 
     list.innerHTML = "";
     articles.forEach((article) => list.append(renderNewsFeedItem(article)));
@@ -238,6 +243,29 @@ function initNewsFeed(container) {
 
     if (empty) empty.hidden = articles.length > 0;
     if (loadMoreBtn) loadMoreBtn.hidden = loadedShardIndex >= shardKeys.length - 1;
+  }
+
+  // A filter combination can match far fewer of the articles loaded so
+  // far than it would if older, not-yet-fetched shards were pulled in too
+  // - schools and sports aren't evenly distributed across months. Rather
+  // than leaving the visitor looking at a sparse (or empty) list next to
+  // an unclicked "Load more" button, keep pulling shards on their behalf
+  // until the filtered result reaches the same minArticlesPerLoadMore bar
+  // loadShardsUntilEnough uses, or index.json is exhausted.
+  async function fetchMoreWhileFilteredBelowMinimum() {
+    if (!loadMoreBtn) return;
+    let fetchedMore = false;
+    while (
+      getFilteredArticles().length < minArticlesPerLoadMore &&
+      loadedShardIndex < shardKeys.length - 1
+    ) {
+      fetchedMore = true;
+      setLoadMoreBtnLoading(true);
+      await loadShardsUntilEnough();
+      populateFilterOptions();
+      render();
+    }
+    if (fetchedMore) setLoadMoreBtnLoading(false);
   }
 
   // Fetches the next not-yet-loaded shard and merges it in. A shard that's
@@ -280,6 +308,7 @@ function initNewsFeed(container) {
       populateFilterOptions();
       applyFiltersFromLocation();
       render();
+      await fetchMoreWhileFilteredBelowMinimum();
     } catch {
       if (loading) loading.hidden = true;
       if (error) error.hidden = false;
@@ -315,9 +344,10 @@ function initNewsFeed(container) {
     });
   }
 
-  function onFilterChange() {
+  async function onFilterChange() {
     render();
     syncFiltersToUrl();
+    await fetchMoreWhileFilteredBelowMinimum();
   }
 
   if (schoolSelect) schoolSelect.addEventListener("change", onFilterChange);
