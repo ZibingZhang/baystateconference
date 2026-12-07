@@ -40,7 +40,14 @@ function stripHighSchoolSuffix(name) {
 
 function formatArticleDate(isoDate) {
   if (!isoDate) return "";
-  const date = new Date(isoDate);
+  // `published` is a bare YYYY-MM-DD (no time), which Date() parses as UTC
+  // midnight; toLocaleDateString() then renders it in the viewer's local
+  // timezone, which can roll it back a day west of UTC. Parsing the
+  // components directly keeps it anchored to the intended calendar date.
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDate);
+  const date = match
+    ? new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]))
+    : new Date(isoDate);
   if (Number.isNaN(date.getTime())) return isoDate;
   return date.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
 }
