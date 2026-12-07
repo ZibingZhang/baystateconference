@@ -61,8 +61,24 @@ def _relevance_schema(matched_schools: list[str], sports: list[str]) -> dict:
                 "type": "string",
                 "description": "One sentence summarizing the article, for a conference news feed.",
             },
+            # Page-metadata date guessing (trafilatura/htmldate, see
+            # extract.py) is unreliable - it can grab an unrelated on-page
+            # timestamp, or truncate a UTC timestamp to the wrong local
+            # day. The model is reading the actual visible text, which
+            # usually states the date directly (a byline/dateline), so
+            # query_search.py prefers this over extract.py's guess.
+            "published": {
+                "type": ["string", "null"],
+                "description": (
+                    "The article's publish date, exactly as stated in the text (e.g. a byline "
+                    "or dateline like 'November 14, 2023'), converted to YYYY-MM-DD. Null if no "
+                    "publish date is stated anywhere in the text - do not infer one from context "
+                    "(an event date mentioned in the body is not the same as when the article "
+                    "was published)."
+                ),
+            },
         },
-        "required": ["relevant", "schools", "sports", "summary"],
+        "required": ["relevant", "schools", "sports", "summary", "published"],
         "additionalProperties": False,
     }
 
@@ -73,6 +89,7 @@ class RelevanceResult:
     schools: list[str]
     sports: list[str]
     summary: str
+    published: str | None
 
 
 def load_schools() -> list[dict]:
@@ -138,4 +155,5 @@ def assess_relevance(
         schools=data["schools"],
         sports=data["sports"],
         summary=data["summary"],
+        published=data["published"],
     )

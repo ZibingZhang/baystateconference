@@ -4,6 +4,8 @@ library can be swapped later without touching the rest of the pipeline.
 """
 from __future__ import annotations
 
+import json
+
 import trafilatura
 from trafilatura.settings import use_config
 
@@ -29,3 +31,33 @@ def extract_article_text(url: str) -> str | None:
     if downloaded is None:
         return None
     return trafilatura.extract(downloaded, config=_CONFIG)
+
+
+def extract_article(url: str) -> dict | None:
+    """query_search.py-only: like extract_article_text(), but also pulls
+    trafilatura's metadata guess for title/byline-site/publish date -
+    needed there because a Bing web search result (unlike an RSS feed
+    entry) carries none of that itself. Returns None under the same
+    conditions as extract_article_text().
+
+    "published" is trafilatura/htmldate's metadata-date guess and can be
+    None, or simply wrong - seen in practice grabbing an unrelated on-page
+    timestamp when no real date metadata exists, and truncating a UTC
+    timestamp to the wrong local day when it does. query_search.py treats
+    this as a fallback behind assess_relevance()'s own `published`, which
+    is read from the article's actual visible text."""
+    downloaded = trafilatura.fetch_url(url, config=_CONFIG)
+    if downloaded is None:
+        return None
+    result = trafilatura.extract(downloaded, config=_CONFIG, output_format="json", with_metadata=True)
+    if result is None:
+        return None
+    data = json.loads(result)
+    if not data.get("text"):
+        return None
+    return {
+        "text": data["text"],
+        "title": data.get("title") or url,
+        "source": data.get("sitename") or data.get("hostname") or url,
+        "published": data.get("date"),
+    }

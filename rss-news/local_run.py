@@ -130,7 +130,9 @@ def main() -> None:
 
     def check_relevance(article_text: str, matched_schools: list[str], sports: list[str]) -> RelevanceResult:
         if client is None:
-            return RelevanceResult(relevant=True, schools=matched_schools, sports=[], summary="(skipped - --no-llm)")
+            return RelevanceResult(
+                relevant=True, schools=matched_schools, sports=[], summary="(skipped - --no-llm)", published=None
+            )
         from relevance import assess_relevance
 
         return assess_relevance(client, article_text, matched_schools, sports)
