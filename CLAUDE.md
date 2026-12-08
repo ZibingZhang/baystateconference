@@ -12,6 +12,7 @@ See `README.md` for the canonical project description — this file is Claude-sp
   `jekyll/_data/high-schools.csv` is the canonical MIAA member-school list (code/name/town/county) — the source of truth for school-abbreviation lookups, read directly by the Jekyll build (e.g. `meet_sheets_page_utils.rb`'s team-scores rendering) and fetched at runtime via `raw.githubusercontent.com` by `championshipentries`.
 - `arbiterlive/` — `arbiter_schedule.py` fetches each team's schedule from ArbiterLive into `jekyll/_data/schedule/games.csv`, which the Jekyll build consumes.
   Not committed; fetched daily in CI (`fetch-schedule.yaml`) and cached for the Jekyll build.
+  `fetch-schedule.yaml` has no `schedule:` cron of its own (GitHub Actions cron drifts unpredictably by hours under load) — it's dispatched externally once a day by `schedule-trigger/`'s AWS EventBridge rule, via the GitHub REST API's `workflow_dispatch` endpoint.
 - `championshipentries/` — a React/Vite/MUI web app for coaches entering swim meet rosters and exporting them to Hytek EV3/HY3 formats.
   All state lives in `localStorage` (see `src/storage.ts`) — there is no backend.
   See the dedicated section below.
@@ -23,6 +24,10 @@ See `README.md` for the canonical project description — this file is Claude-sp
 - `rss-news/` — `function/lambda_function.py` polls the RSS feeds in `function/feeds.yaml` every 30 minutes (via AWS EventBridge + Lambda — GitHub Actions cron can't reliably run that often), looks for articles about Bay State Conference school sports (keyword pre-filter against `jekyll/_data/high-schools.csv`, then one Claude Haiku call per candidate to confirm relevance and write a one-line summary), and publishes confirmed matches to `resources/news/` on the `news-data` branch via the GitHub API.
   `function/` holds only what `template.yaml`'s `CodeUri` ships to Lambda; dev-only tooling (`local_run.py`, `README.md`, `.env`) stays one level up in `rss-news/` itself, since `sam build`'s Python packager has a fixed, non-configurable exclude list (no `.gitignore`/`.samignore` support) and would otherwise bundle it all into the deployed zip.
   Not wired into CI; deployed once via `sam deploy` from `rss-news/` (see `template.yaml`). GitHub PAT and Anthropic API key live in AWS SSM Parameter Store, not in this repo.
+- `schedule-trigger/` — a small CloudFormation stack (plain CloudFormation, not SAM — no Lambda, just a single HTTP call) that dispatches `fetch-schedule.yaml` once a day via a classic EventBridge rule → API Destination hitting the GitHub REST API directly, because GitHub Actions' own `schedule:` cron is best-effort and drifts.
+  Classic EventBridge rules, not EventBridge Scheduler — Scheduler has no API Destination target type.
+  Same AWS account/region as `rss-news/` but its own stack and its own least-privilege GitHub PAT (Actions read/write only, vs. `rss-news`'s Contents-only PAT), stored separately in Secrets Manager (not SSM — `AWS::Events::Connection`'s `ApiKeyValue` doesn't support SSM's secure dynamic reference).
+  Not wired into CI; deployed once via `aws cloudformation deploy` from `schedule-trigger/` (see `template.yaml` and `README.md`).
 - `scripts/` — standalone Python utilities for MIAA data housekeeping (qualifying-standards sanity checks, rankings CSV sorting, score-column padding).
   Not wired into CI; run manually.
 - `docs/hytek/` — reference docs for the Hytek EV3/HY3 file formats (`ev3-spec.md`, `hy3-spec.md`) that `championshipentries` reads/writes.

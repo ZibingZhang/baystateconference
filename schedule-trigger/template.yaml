@@ -1,0 +1,97 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >
+  Dispatches the baystateconference repo's fetch-schedule.yaml workflow daily
+  at a fixed UTC time (early morning Eastern either way, DST doesn't matter
+  here), calling the GitHub REST API directly through an API Destination -
+  no Lambda. Exists because GitHub Actions' own `schedule:` cron drifts by
+  hours under load. See this directory's README.md for the one-time
+  bootstrap (GitHub PAT stored in Secrets Manager) this stack assumes already
+  happened.
+  Deploy with: aws cloudformation deploy --template-file template.yaml --stack-name bsc-schedule-trigger --capabilities CAPABILITY_NAMED_IAM
+
+Parameters:
+  GitHubAuthHeaderSecretId:
+    Type: String
+    Description: >
+      Secrets Manager secret name/ARN holding the full Authorization header
+      value ("Bearer <PAT>") for a fine-grained GitHub PAT scoped to this
+      repo's Actions read/write only - the minimum needed to dispatch a
+      workflow run. Stored pre-formatted so this template never needs to
+      concatenate a literal prefix onto a dynamic reference.
+    Default: schedule-trigger/github-auth-header
+
+Resources:
+  GitHubDispatchConnection:
+    Type: AWS::Events::Connection
+    Properties:
+      Name: github-dispatch-connection
+      AuthorizationType: API_KEY
+      AuthParameters:
+        ApiKeyAuthParameters:
+          ApiKeyName: Authorization
+          ApiKeyValue: !Sub "{{resolve:secretsmanager:${GitHubAuthHeaderSecretId}}}"
+        # Applies to every invocation through this connection, regardless of
+        # which rule/target uses it. User-Agent is deliberately omitted -
+        # EventBridge always overrides it to "Amazon/EventBridge/ApiDestinations"
+        # for API destination calls and won't accept a custom value there;
+        # GitHub only requires *a* User-Agent be present, not a specific one.
+        InvocationHttpParameters:
+          HeaderParameters:
+            - Key: Content-Type
+              Value: application/vnd.github+json
+              IsValueSecret: false
+            - Key: X-GitHub-Api-Version
+              Value: "2022-11-28"
+              IsValueSecret: false
+
+  GitHubDispatchApiDestination:
+    Type: AWS::Events::ApiDestination
+    Properties:
+      Name: github-fetch-schedule-dispatch
+      ConnectionArn: !GetAtt GitHubDispatchConnection.Arn
+      HttpMethod: POST
+      InvocationEndpoint: https://api.github.com/repos/ZibingZhang/baystateconference/actions/workflows/fetch-schedule.yaml/dispatches
+      InvocationRateLimitPerSecond: 1
+
+  # Rules targeting an API destination need a RoleArn despite the connection
+  # itself holding the actual GitHub credentials - this role only grants
+  # permission to invoke the destination, not to read the connection's secret.
+  EventsInvokeRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: events.amazonaws.com
+            Action: sts:AssumeRole
+            Condition:
+              StringEquals:
+                aws:SourceAccount: !Ref AWS::AccountId
+      Policies:
+        - PolicyName: InvokeGitHubDispatchApiDestination
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: events:InvokeApiDestination
+                Resource: !GetAtt GitHubDispatchApiDestination.Arn
+
+  # A single fixed UTC time, deliberately not trying to track the EDT/EST
+  # boundary like fetch-schedule.yaml's own (now-removed) cron trigger did -
+  # this only needs to run once a day before anyone's checking the site, and
+  # landing at 1am Eastern in summer vs. midnight in winter makes no
+  # practical difference, so one rule covers it year-round.
+  DailyFetchTrigger:
+    Type: AWS::Events::Rule
+    Properties:
+      Name: daily-fetch-schedule-trigger
+      Description: Dispatches fetch-schedule.yaml daily at 05:00 UTC (midnight EST / 1am EDT).
+      ScheduleExpression: cron(0 5 * * ? *)
+      State: ENABLED
+      Targets:
+        - Id: GitHubDispatchTarget
+          Arn: !GetAtt GitHubDispatchApiDestination.Arn
+          RoleArn: !GetAtt EventsInvokeRole.Arn
+          Input: '{"ref":"master"}'

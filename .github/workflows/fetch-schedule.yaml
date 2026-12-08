@@ -11,13 +11,11 @@
 name: Fetch Schedule Data
 
 on:
-  schedule:
-    # Targets midnight US Eastern. GitHub Actions cron always runs in UTC
-    # and doesn't shift for daylight saving, so two entries approximate the
-    # EDT/EST boundary (a few days of slop right at the March/November
-    # transition is fine for this).
-    - cron: "0 4 * 3-10 *" # midnight EDT, Mar-Oct
-    - cron: "0 5 * 11,12,1,2 *" # midnight EST, Nov-Feb
+  # No schedule: trigger here - GitHub Actions cron is best-effort and drifts
+  # by hours under load. This is dispatched daily instead by an AWS
+  # EventBridge rule calling the GitHub REST API directly (see
+  # schedule-trigger/ at the repo root), which fires at the exact configured
+  # time.
   workflow_dispatch:
 
 permissions:
