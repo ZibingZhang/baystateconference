@@ -406,7 +406,6 @@ school_year,sport,gender,level,date,time,team_1,team_2,home_team,location,winner
 2026-2027,Basketball,Boys,Varsity,2026-12-22,18:30,Milton High School,Natick High School,Milton High School,Milton High School Copeland Field House,,,Normal
 2026-2027,Basketball,Boys,Varsity,2026-12-22,18:30,Walpole High School,Wellesley High School,Walpole High School,Walpole High School Gym,,,Normal
 2026-2027,Basketball,Boys,Varsity,2026-12-23,17:00,Cohasset High School,Milton High School,Cohasset High School,Cohasset HS Gym,,,Normal
-2026-2027,Basketball,Boys,Varsity,2026-12-27,12:30,@ TBA,Brookline High School,@ TBA,Not Listed,,,N
 2026-2027,Basketball,Boys,Varsity,2026-12-27,13:00,Brookline High School,Charlestown High School,Charlestown High School,Quincy High School Gym,,,N
 2026-2027,Basketball,Boys,Varsity,2026-12-28,11:00,@ TBA,Brookline High School,@ TBA,Not Listed,,,N
 2026-2027,Basketball,Boys,Varsity,2026-12-28,14:00,Braintree High School,Lexington High School,Lexington High School,Sharon High School,,,Normal
@@ -515,7 +514,6 @@ school_year,sport,gender,level,date,time,team_1,team_2,home_team,location,winner
 2026-2027,Basketball,Boys,Varsity,2027-02-15,16:30,Medford High School,Weymouth High School,Weymouth High School,Weymouth High School Gymnasium,,,Normal
 2026-2027,Basketball,Boys,Varsity,2027-02-15,17:00,Southeastern Reg Voc/Tech School,Wellesley High School,Wellesley High School,Wellesley High School Gym,,,Normal
 2026-2027,Basketball,Boys,Varsity,2027-02-15,19:00,Attleboro High School,Braintree High School,Attleboro High School,Attleboro High School,,,Normal
-2026-2027,Basketball,Boys,Varsity,2027-02-15,TBA,@ TBA,Newton North High School,@ TBA,andover.f1 Andover High School,,,Normal
 2026-2027,Basketball,Boys,Varsity,2027-02-15,TBA,Blue Bombardier Classic,Braintree High School,,TBA,,,
 2026-2027,Basketball,Boys,Varsity,2027-02-15,TBA,Natick High School,Nick Gaspar Memorial Tournament,,TBA,,,
 2026-2027,Basketball,Boys,Varsity,2027-02-15,TBA,Weymouth Family Tournament,Weymouth High School,,TBA,,,
@@ -780,7 +778,7 @@ school_year,sport,gender,level,date,time,team_1,team_2,home_team,location,winner
 2026-2027,Basketball,Girls,Varsity,2026-12-15,18:30,Braintree High School,Milton High School,Braintree High School,Braintree High School Herget Gymnasium,Braintree High School,67-49,L
 2026-2027,Basketball,Girls,Varsity,2026-12-15,18:30,Framingham High School,Newton North High School,Framingham High School,Framingham High School Gym,Newton North High School,38-56,Normal
 2026-2027,Basketball,Girls,Varsity,2026-12-15,18:30,Framingham High School,Newton North High School - Newton North,Framingham High School,Framingham High School Gym,Newton North High School - Newton North,38-56,Normal
-2026-2027,Basketball,Girls,Varsity,2026-12-15,18:30,Needham High School,Walpole High School,Needham High School,Needham High School A Gym,,,Normal
+2026-2027,Basketball,Girls,Varsity,2026-12-15,18:30,Needham High School,Walpole High School,Needham High School,Needham High School A Gym,Walpole High School,51-52,Normal
 2026-2027,Basketball,Girls,Varsity,2026-12-15,18:30,TBA,Weymouth High School,Weymouth High School,Weymouth HS Gym,,,Canceled
 2026-2027,Basketball,Girls,Varsity,2026-12-17,18:30,Braintree High School,Quincy High School,Braintree High School,Braintree High School Herget Gymnasium,,,N
 2026-2027,Basketball,Girls,Varsity,2026-12-17,18:30,Norwood High School,Walpole High School,Norwood High School,Norwood High School Gym,,,Normal
@@ -1814,7 +1812,7 @@ school_year,sport,gender,level,date,time,team_1,team_2,home_team,location,winner
 2026-2027,Gymnastics,Girls,Varsity,2027-01-05,18:30,Needham High School,Newton North High School,Needham High School,Needham High School B Gym,,,L
 2026-2027,Gymnastics,Girls,Varsity,2027-01-05,19:00,BrookWood,Framingham High School,Framingham High School,Shens Gymnastics Academy Shens Gymnastics Academy,,,L
 2026-2027,Gymnastics,Girls,Varsity,2027-01-05,19:00,Brookline High School,Framingham High School,Framingham High School,Shens Gymnastics Academy Shens Gymnastics Academy,,,L
-2026-2027,Gymnastics,Girls,Varsity,2027-01-06,20:00,Braintree High School,Weymouth High School,Weymouth High School,South Shore YMCA Quincy,,,L
+2026-2027,Gymnastics,Girls,Varsity,2027-01-06,20:00,Braintree High School,Weymouth High School,Weymouth High School,South Shore YMCA Quincy SS YMCA Quincy,,,L
 2026-2027,Gymnastics,Girls,Varsity,2027-01-07,18:30,BrookWood,Newton North High School,Newton North High School,Newton North High School Newton North SOA,,,L
 2026-2027,Gymnastics,Girls,Varsity,2027-01-07,18:30,Brookline High School,Newton North High School,Newton North High School,Newton North High School Newton North SOA,,,L
 2026-2027,Gymnastics,Girls,Varsity,2027-01-07,19:30,Framingham High School,Walpole High School,Walpole High School,Brodericks Gymnastics Academy Walpole Broderick's Gymnastics Academy Walpole,,,L
@@ -1860,9 +1858,9 @@ school_year,sport,gender,level,date,time,team_1,team_2,home_team,location,winner
 2026-2027,Gymnastics,Girls,Varsity,2027-02-15,TBA,@ TBA,Newton North High School,@ TBA,TBA,,,L
 2026-2027,Gymnastics,Girls,Varsity,2027-02-20,TBA,@ TBA,Newton North High School,@ TBA,TBA,,,L
 2026-2027,Gymnastics,Girls,Varsity,2027-02-27,TBA,@ TBA,Newton North High School,@ TBA,TBA,,,L
-2026-2027,Ice Hockey,Boys,Freshman,2027-01-30,18:00,Natick High School,Xaverian Brothers High School,Xaverian Brothers High School,Milton Academy Roberts Ice Rink,,,N
+2026-2027,Ice Hockey,Boys,Freshman,2027-01-30,18:45,Natick High School,Xaverian Brothers High School,Xaverian Brothers High School,Milton Academy Roberts Ice Rink,,,N
 2026-2027,Ice Hockey,Boys,JV,2026-12-06,13:20,Catholic Memorial Middle/High School,Newton North High School,Catholic Memorial Middle/High School,Cadillac Ice Arena - Walpole NHL Rink,,,L
-2026-2027,Ice Hockey,Boys,JV,2026-12-06,14:40,Brookline High School,Natick High School,Natick High School,Cadillac Ice Arena - Walpole NHL Rink,,,S
+2026-2027,Ice Hockey,Boys,JV,2026-12-06,14:40,Brookline High School,Natick High School,Natick High School,Cadillac Ice Arena - Walpole NHL Rink,,,Normal
 2026-2027,Ice Hockey,Boys,JV,2026-12-06,18:20,Medfield Senior High School,Needham High School,Medfield Senior High School,Cadillac Ice Arena - Walpole Olympic Rink,,,L
 2026-2027,Ice Hockey,Boys,JV,2026-12-06,20:30,Tri-County Reg Voc/Tech High School,Wellesley High School,Wellesley High School,Foxboro Sports Center Rink 2,,,L
 2026-2027,Ice Hockey,Boys,JV,2026-12-09,15:00,Braintree High School,Hingham High School,Hingham High School,Connell Rink - Weymouth MDC Rink,,,L
@@ -1872,7 +1870,7 @@ school_year,sport,gender,level,date,time,team_1,team_2,home_team,location,winner
 2026-2027,Ice Hockey,Boys,JV,2026-12-13,07:30,Arlington Catholic High School - JV Blue,Natick High School,Arlington Catholic High School - JV Blue,Ryan Arena Watertown John A. Ryan Arena,,,Normal
 2026-2027,Ice Hockey,Boys,JV,2026-12-13,12:10,Milton High School,Newton North High School,Milton High School,Cadillac Ice Arena - Walpole Olympic Rink,,,Normal
 2026-2027,Ice Hockey,Boys,JV,2026-12-13,12:50,Hudson High School,Natick High School,Natick High School,NESC Rink 8,,,Normal
-2026-2027,Ice Hockey,Boys,JV,2026-12-13,13:30,Brookline High School,Medfield Senior High School,Medfield Senior High School,Cadillac Ice Arena - Walpole Olympic Rink,,,L
+2026-2027,Ice Hockey,Boys,JV,2026-12-13,13:30,Brookline High School,Medfield Senior High School,Medfield Senior High School,Cadillac Ice Arena - Walpole Olympic Rink,,,Normal
 2026-2027,Ice Hockey,Boys,JV,2026-12-13,17:00,Braintree High School,Hanover High School - MA,Hanover High School - MA,The Bog - Kingston The Bog - Rink 1,,,L
 2026-2027,Ice Hockey,Boys,JV,2026-12-13,20:30,Wellesley High School,Westwood High School,Westwood High School,Foxboro Sports Center Rink 2,,,N
 2026-2027,Ice Hockey,Boys,JV,2026-12-14,15:50,Braintree High School,Walpole High School,Walpole High School,Cadillac Ice Arena - Walpole Olympic Rink,,,L
@@ -1884,7 +1882,7 @@ school_year,sport,gender,level,date,time,team_1,team_2,home_team,location,winner
 2026-2027,Ice Hockey,Boys,JV,2026-12-19,14:00,Braintree High School - JV2,Milton High School,Braintree High School - JV2,Shea Rink Quincy Shea Rink,,,Normal
 2026-2027,Ice Hockey,Boys,JV,2026-12-19,18:00,Marshfield High School,Weymouth High School,Weymouth High School,Connell Rink - Weymouth MDC Rink,,,N
 2026-2027,Ice Hockey,Boys,JV,2026-12-20,13:20,Medfield Senior High School,Natick High School,Medfield Senior High School,Cadillac Ice Arena - Walpole NHL Rink,,,Normal
-2026-2027,Ice Hockey,Boys,JV,2026-12-20,13:30,Brookline High School,Walpole High School,Walpole High School,Cadillac Ice Arena - Walpole Olympic Rink,,,L
+2026-2027,Ice Hockey,Boys,JV,2026-12-20,13:30,Brookline High School,Walpole High School,Walpole High School,Cadillac Ice Arena - Walpole Olympic Rink,,,Normal
 2026-2027,Ice Hockey,Boys,JV,2026-12-20,14:40,Needham High School,Newton North High School,Needham High School,Cadillac Ice Arena - Walpole NHL Rink,,,L
 2026-2027,Ice Hockey,Boys,JV,2026-12-20,18:50,Braintree High School,Plymouth North High School,Plymouth North High School,The Bog - Kingston The Bog - Rink 1,,,L
 2026-2027,Ice Hockey,Boys,JV,2026-12-21,16:05,Framingham High School,Shrewsbury - JV1,Framingham High School,Loring Ice Arena (Framingham) Loring Ice Arena,,,N
@@ -1906,7 +1904,7 @@ school_year,sport,gender,level,date,time,team_1,team_2,home_team,location,winner
 2026-2027,Ice Hockey,Boys,JV,2027-01-02,13:10,Braintree High School,Q / NQ,Braintree High School,Zapustas Ice Arena (Randolph) Zapustas Ice Arena,,,N
 2026-2027,Ice Hockey,Boys,JV,2027-01-02,17:50,Newton North High School,Waltham High School - JVA,Newton North High School,Fessenden Rink Fessenden Rink,,,N
 2026-2027,Ice Hockey,Boys,JV,2027-01-03,15:50,King Philip Regional High School,Wellesley High School,King Philip Regional High School,Foxboro Sports Center Rink 2,,,N
-2026-2027,Ice Hockey,Boys,JV,2027-01-03,16:20,Brookline High School,Newton North High School,Newton North High School,Cadillac Ice Arena - Walpole Olympic Rink,,,L
+2026-2027,Ice Hockey,Boys,JV,2027-01-03,16:20,Brookline High School,Newton North High School,Newton North High School,Cadillac Ice Arena - Walpole Olympic Rink,,,Normal
 2026-2027,Ice Hockey,Boys,JV,2027-01-03,18:20,Boston College High School,Braintree High School,Braintree High School,The Bog - Kingston The Bog - Rink 1,,,L
 2026-2027,Ice Hockey,Boys,JV,2027-01-06,16:40,Braintree High School,Walpole High School,Braintree High School,Zapustas Ice Arena (Randolph) Zapustas Ice Arena,,,L
 2026-2027,Ice Hockey,Boys,JV,2027-01-06,16:40,Braintree High School - JV1,Walpole High School,Braintree High School - JV1,Zapustas Ice Arena (Randolph) Zapustas Ice Arena,,,L
@@ -1917,12 +1915,12 @@ school_year,sport,gender,level,date,time,team_1,team_2,home_team,location,winner
 2026-2027,Ice Hockey,Boys,JV,2027-01-07,20:00,Archbishop Williams High School,Walpole High School,Walpole High School,Cadillac Ice Arena - Walpole Olympic Rink,,,N
 2026-2027,Ice Hockey,Boys,JV,2027-01-08,16:00,Marshfield High School,Weymouth High School,Weymouth High School,Connell Rink - Weymouth MDC Rink,,,N
 2026-2027,Ice Hockey,Boys,JV,2027-01-08,16:00,Milton High School,Weymouth High School,Weymouth High School,Connell Rink - Weymouth MDC Rink,,,Normal
-2026-2027,Ice Hockey,Boys,JV,2027-01-09,15:30,Natick High School,Needham High School,Needham High School,DCR Daly Rink Daly Rink,,,Normal
+2026-2027,Ice Hockey,Boys,JV,2027-01-09,15:30,Natick High School,Needham High School,Needham High School,Noble and Greenough School Bliss Omni and Flood Rink,,,Normal
 2026-2027,Ice Hockey,Boys,JV,2027-01-09,17:30,Framingham High School,Natick High School,Natick High School,Chase Arena (Natick) Chase Arena,,,N
 2026-2027,Ice Hockey,Boys,JV,2027-01-10,08:40,Natick High School,Pope Francis Preparatory School,Natick High School,Ryan Arena Watertown John A. Ryan Arena,,,Normal
 2026-2027,Ice Hockey,Boys,JV,2027-01-10,12:30,Melrose High School,Walpole High School,Melrose High School,Flynn Rink (Medford) Flynn Rink,,,N
 2026-2027,Ice Hockey,Boys,JV,2027-01-10,13:20,Natick High School,Newton North High School,Natick High School,Cadillac Ice Arena - Walpole NHL Rink,,,Normal
-2026-2027,Ice Hockey,Boys,JV,2027-01-10,14:40,Brookline High School,Milton High School,Milton High School,Cadillac Ice Arena - Walpole NHL Rink,,,L
+2026-2027,Ice Hockey,Boys,JV,2027-01-10,14:40,Brookline High School,Milton High School,Milton High School,Cadillac Ice Arena - Walpole NHL Rink,,,Normal
 2026-2027,Ice Hockey,Boys,JV,2027-01-10,15:50,Blue Hills Regional Tech School,Wellesley High School,Wellesley High School,Foxboro Sports Center Rink 2,,,L
 2026-2027,Ice Hockey,Boys,JV,2027-01-10,16:00,Medfield Senior High School,Walpole High School,Medfield Senior High School,Cadillac Ice Arena - Walpole Olympic Rink,,,L
 2026-2027,Ice Hockey,Boys,JV,2027-01-10,17:20,Braintree High School,Canton High School,Canton High School,Canton Metropolis Rink Canton Metropolis Rink,,,N
@@ -1948,9 +1946,9 @@ school_year,sport,gender,level,date,time,team_1,team_2,home_team,location,winner
 2026-2027,Ice Hockey,Boys,JV,2027-01-23,14:00,Braintree High School - JV2,Natick High School,Braintree High School - JV2,Shea Rink Quincy Shea Rink,,,Normal
 2026-2027,Ice Hockey,Boys,JV,2027-01-23,17:30,Natick High School,Weymouth High School,Natick High School,Chase Arena (Natick) Chase Arena,,,Normal
 2026-2027,Ice Hockey,Boys,JV,2027-01-23,19:00,Arlington Catholic High School - JV Blue,Needham High School,Needham High School,Noble & Greenough School Flood Rink,,,N
-2026-2027,Ice Hockey,Boys,JV,2027-01-24,07:30,Boston Latin School,Natick High School,Boston Latin School,Ryan Arena Watertown John A. Ryan Arena,,,Normal
+2026-2027,Ice Hockey,Boys,JV,2027-01-24,07:30,Boston Latin School,Natick High School,Boston Latin School,Ryan Arena Watertown John A. Ryan Arena,,,Canceled
 2026-2027,Ice Hockey,Boys,JV,2027-01-24,14:50,Medfield Senior High School,Newton North High School,Medfield Senior High School,Cadillac Ice Arena - Walpole Olympic Rink,,,L
-2026-2027,Ice Hockey,Boys,JV,2027-01-24,16:10,Brookline High School,Needham High School,Needham High School,Cadillac Ice Arena - Walpole NHL Rink,,,L
+2026-2027,Ice Hockey,Boys,JV,2027-01-24,16:10,Brookline High School,Needham High School,Needham High School,Cadillac Ice Arena - Walpole NHL Rink,,,Normal
 2026-2027,Ice Hockey,Boys,JV,2027-01-24,19:30,Braintree High School,Marshfield High School,Braintree High School,The Bog - Kingston The Bog - Rink 1,,,L
 2026-2027,Ice Hockey,Boys,JV,2027-01-24,20:50,Oliver Ames High School,Wellesley High School,Oliver Ames High School,Foxboro Sports Center Rink 3,,,L
 2026-2027,Ice Hockey,Boys,JV,2027-01-26,20:40,Natick High School,Waltham High School - JVA,Natick High School,Chase Arena (Natick) Chase Arena,,,Normal
@@ -1960,7 +1958,7 @@ school_year,sport,gender,level,date,time,team_1,team_2,home_team,location,winner
 2026-2027,Ice Hockey,Boys,JV,2027-01-30,18:00,Needham High School,Weymouth High School,Weymouth High School,Connell Rink - Weymouth MDC Rink,,,L
 2026-2027,Ice Hockey,Boys,JV,2027-01-31,09:50,Natick High School,Pope Francis Preparatory School,Pope Francis Preparatory School,Ryan Arena Watertown John A. Ryan Arena,,,Normal
 2026-2027,Ice Hockey,Boys,JV,2027-01-31,13:40,Newton North High School,Walpole High School,Walpole High School,Cadillac Ice Arena - Walpole Olympic Rink,,,L
-2026-2027,Ice Hockey,Boys,JV,2027-01-31,15:00,Brookline High School,Catholic Memorial Middle/High School,Catholic Memorial Middle/High School,Cadillac Ice Arena - Walpole Olympic Rink,,,L
+2026-2027,Ice Hockey,Boys,JV,2027-01-31,15:00,Brookline High School,Catholic Memorial Middle/High School,Catholic Memorial Middle/High School,Cadillac Ice Arena - Walpole Olympic Rink,,,Canceled
 2026-2027,Ice Hockey,Boys,JV,2027-01-31,16:20,Medfield Senior High School,Milton High School,Medfield Senior High School,Cadillac Ice Arena - Walpole Olympic Rink,,,Normal
 2026-2027,Ice Hockey,Boys,JV,2027-01-31,18:20,Braintree High School,Plymouth North High School,Plymouth North High School,The Bog - Kingston The Bog - Rink 1,,,L
 2026-2027,Ice Hockey,Boys,JV,2027-01-31,20:50,Norwood High School,Wellesley High School,Wellesley High School,Foxboro Sports Center Rink 3,,,L
@@ -1973,13 +1971,14 @@ school_year,sport,gender,level,date,time,team_1,team_2,home_team,location,winner
 2026-2027,Ice Hockey,Boys,JV,2027-02-07,10:00,Braintree High School,Xaverian Brothers High School,Xaverian Brothers High School,Milton Academy Roberts Ice Rink,,,N
 2026-2027,Ice Hockey,Boys,JV,2027-02-07,10:50,Catholic Memorial Middle/High School,Newton North High School,Catholic Memorial Middle/High School,Cadillac Ice Arena - Walpole Olympic Rink,,,L
 2026-2027,Ice Hockey,Boys,JV,2027-02-07,10:50,Catholic Memorial Middle/High School,Newton North High School,Catholic Memorial Middle/High School,Cadillac Ice Arena - Walpole Olympic Rink,,,L
-2026-2027,Ice Hockey,Boys,JV,2027-02-07,12:10,Brookline High School,Natick High School,Natick High School,Cadillac Ice Arena - Walpole Olympic Rink,,,L
+2026-2027,Ice Hockey,Boys,JV,2027-02-07,12:10,Brookline High School,Natick High School,Natick High School,Cadillac Ice Arena - Walpole Olympic Rink,,,Normal
 2026-2027,Ice Hockey,Boys,JV,2027-02-07,14:50,Medfield Senior High School,Needham High School,Medfield Senior High School,Cadillac Ice Arena - Walpole Olympic Rink,,,L
 2026-2027,Ice Hockey,Boys,JV,2027-02-07,17:10,Braintree High School,Hanover High School - MA,Hanover High School - MA,The Bog - Kingston The Bog - Rink 1,,,L
 2026-2027,Ice Hockey,Boys,JV,2027-02-07,18:10,Bishop Feehan High School,Wellesley High School,Bishop Feehan High School,Foxboro Sports Center TBA,,,L
 2026-2027,Ice Hockey,Boys,JV,2027-02-08,15:30,Franklin High School,Walpole High School,Franklin High School,Franklin Pirelli Arena Franklin Pirelli Arena,,,N
 2026-2027,Ice Hockey,Boys,JV,2027-02-10,18:00,Milton High School,Q / NQ,Q / NQ,Quincy Youth Arena Ice Rink #1,,,Normal
 2026-2027,Ice Hockey,Boys,JV,2027-02-13,10:00,Malden Catholic High School,Milton High School,Malden Catholic High School,Malden Valley Forum II Malden Valley Forum II,,,Normal
+2026-2027,Ice Hockey,Boys,JV,2027-02-13,10:00,Malden Catholic High School,Milton High School,Malden Catholic High School,Valley Forum (Malden) Hockey - Valley Forum (Malden),,,Normal
 2026-2027,Ice Hockey,Boys,JV,2027-02-13,16:45,Braintree High School,Needham High School,Needham High School,Noble & Greenough School Flood Rink,,,L
 2026-2027,Ice Hockey,Boys,JV,2027-02-13,16:45,Braintree High School - JV1,Needham High School,Needham High School,Noble & Greenough School Flood Rink,,,L
 2026-2027,Ice Hockey,Boys,JV,2027-02-13,19:40,King Philip Regional High School,Natick High School,Natick High School,Chase Arena (Natick) Chase Arena,,,Normal
@@ -1989,7 +1988,7 @@ school_year,sport,gender,level,date,time,team_1,team_2,home_team,location,winner
 2026-2027,Ice Hockey,Boys,JV,2027-02-14,19:40,TBA,Wellesley High School,Wellesley High School,Foxboro Sports Center Rink 3,,,L
 2026-2027,Ice Hockey,Boys,JV,2027-02-15,TBA,@ TBA,Braintree High School,@ TBA,Not Listed,,,L
 2026-2027,Ice Hockey,Boys,JV,2027-02-17,15:00,TBA,Wellesley High School,Wellesley High School,Foxboro Sports Center Rink 2,,,L
-2026-2027,Ice Hockey,Boys,JV,2027-02-21,15:00,Brookline High School,Medfield Senior High School,Medfield Senior High School,Cadillac Ice Arena - Walpole Olympic Rink,,,L
+2026-2027,Ice Hockey,Boys,JV,2027-02-21,15:00,Brookline High School,Medfield Senior High School,Medfield Senior High School,Cadillac Ice Arena - Walpole Olympic Rink,,,Normal
 2026-2027,Ice Hockey,Boys,Sophomore,2026-12-17,17:00,Milton High School,Quincy High School,Milton High School,Ulin Rink (Milton) Ulin Rink,,,N
 2026-2027,Ice Hockey,Boys,Sophomore,2027-01-02,19:50,Natick High School,Wachusett Regional High School,Natick High School,Chase Arena (Natick) Chase Arena,,,N
 2026-2027,Ice Hockey,Boys,Sophomore,2027-01-07,17:00,Milton High School,Natick High School,Milton High School,Ulin Rink (Milton) Ulin Rink,,,N
@@ -2018,7 +2017,7 @@ school_year,sport,gender,level,date,time,team_1,team_2,home_team,location,winner
 2026-2027,Ice Hockey,Boys,Varsity,2026-12-12,17:30,Wellesley High School,Weymouth High School,Wellesley High School,Boston Sports Institute Wellesley Rink,Wellesley High School,2-1,L
 2026-2027,Ice Hockey,Boys,Varsity,2026-12-12,18:50,Newton North High School,Walpole High School,Walpole High School,Cadillac Ice Arena - Walpole Rodman Arena - NHL,Walpole High School,0-2,Normal
 2026-2027,Ice Hockey,Boys,Varsity,2026-12-12,19:20,Framingham High School,Milton High School,Framingham High School,Loring Ice Arena (Framingham) Loring Ice Arena,,,L
-2026-2027,Ice Hockey,Boys,Varsity,2026-12-16,16:30,Brookline High School,Natick High School,Brookline High School,Walter Brown Arena (BU) Walter Brown Arena,,,Normal
+2026-2027,Ice Hockey,Boys,Varsity,2026-12-16,16:30,Brookline High School,Natick High School,Brookline High School,Walter Brown Arena (BU) Walter Brown Arena,Tie,3-3,Normal
 2026-2027,Ice Hockey,Boys,Varsity,2026-12-16,17:45,Newton North High School,North Reading High School,Newton North High School,Ryan Arena Watertown John A. Ryan Arena,,,Normal
 2026-2027,Ice Hockey,Boys,Varsity,2026-12-16,19:00,Boston College High School,Weymouth High School,Weymouth High School,Connell Rink - Weymouth MDC Rink,,,N
 2026-2027,Ice Hockey,Boys,Varsity,2026-12-16,19:00,Braintree High School,Milton High School,Milton High School,Ulin Rink (Milton) Ulin Rink,,,Normal
@@ -2211,10 +2210,10 @@ school_year,sport,gender,level,date,time,team_1,team_2,home_team,location,winner
 2026-2027,Ice Hockey,Girls,Varsity,2026-12-12,19:00,TBA,Weymouth High School,Weymouth High School,Connell Rink - Weymouth MDC Rink,,,Canceled
 2026-2027,Ice Hockey,Girls,Varsity,2026-12-16,16:00,Boston Latin Academy,Weymouth High School,Boston Latin Academy,Shea Rink Quincy Shea Rink,,,Normal
 2026-2027,Ice Hockey,Girls,Varsity,2026-12-16,17:00,Framingham High School,Newton North High School,Framingham High School,Loring Ice Arena (Framingham) Loring Ice Arena,,,L
-2026-2027,Ice Hockey,Girls,Varsity,2026-12-16,18:00,Braintree High School,Milton High School,Braintree High School,Zapustas Ice Arena (Randolph) Zapustas Ice Arena,,,Normal
+2026-2027,Ice Hockey,Girls,Varsity,2026-12-16,18:00,Braintree High School,Milton High School,Braintree High School,Zapustas Ice Arena (Randolph) Zapustas Ice Arena,Braintree High School,2-1,Normal
 2026-2027,Ice Hockey,Girls,Varsity,2026-12-16,18:00,Needham High School,Walpole High School,Needham High School,Babson College Babson Skating Center,,,L
-2026-2027,Ice Hockey,Girls,Varsity,2026-12-16,18:15,Algonquin Regional High School,Wellesley High School,Wellesley High School,Boston Sports Institute Boston Sports Instititute,,,Normal
-2026-2027,Ice Hockey,Girls,Varsity,2026-12-16,18:30,Brookline High School,Natick High School,Brookline High School,Walter Brown Arena (BU) Walter Brown Arena,,,L
+2026-2027,Ice Hockey,Girls,Varsity,2026-12-16,18:15,Algonquin Regional High School,Wellesley High School,Wellesley High School,Boston Sports Institute Boston Sports Instititute,Algonquin Regional High School,2-0,Normal
+2026-2027,Ice Hockey,Girls,Varsity,2026-12-16,18:30,Brookline High School,Natick High School,Brookline High School,Walter Brown Arena (BU) Walter Brown Arena,Natick High School,0-2,L
 2026-2027,Ice Hockey,Girls,Varsity,2026-12-19,12:00,Brookline High School,Newton North High School,Brookline High School,Walter Brown Arena (BU) Walter Brown Arena,,,L
 2026-2027,Ice Hockey,Girls,Varsity,2026-12-19,16:00,Walpole High School,Weymouth High School,Walpole High School,Cadillac Ice Arena - Walpole Olympic Rink,,,Normal
 2026-2027,Ice Hockey,Girls,Varsity,2026-12-19,18:00,Framingham High School,Wellesley High School,Framingham High School,Loring Ice Arena (Framingham) Loring Ice Arena,,,L
@@ -2336,7 +2335,7 @@ school_year,sport,gender,level,date,time,team_1,team_2,home_team,location,winner
 2026-2027,Ice Hockey,Girls,Varsity,2027-02-15,18:00,Braintree High School,Norwood High School,Braintree High School,Zapustas Ice Arena (Randolph) Zapustas Ice Arena,,,Normal
 2026-2027,Ice Hockey,Girls,Varsity,2027-02-16,12:30,Pembroke High School,Weymouth High School,Pembroke High School,Hobomock Ice Arena Hobomock Ice Arena Rink 1,,,Normal
 2026-2027,Ice Hockey,Girls,Varsity,2027-02-16,13:00,Duxbury High School,Milton High School,Duxbury High School,Bog Ice Rink Hockey - Bog Ice Rink,,,Normal
-2026-2027,Ice Hockey,Girls,Varsity,2027-02-16,15:00,Malden Catholic High School,Natick High School,Malden Catholic High School,Everett- Allied Veterans Rink Allied Veterans Rink,,,Normal
+2026-2027,Ice Hockey,Girls,Varsity,2027-02-16,15:00,Malden Catholic High School,Natick High School,Malden Catholic High School,St. Marys HS-Lynn Connery Rink,,,Normal
 2026-2027,Ice Hockey,Girls,Varsity,2027-02-16,15:00,Natick High School,St. Mary's High School (Lynn),St. Mary's High School (Lynn),Everett- Allied Veterans Rink Allied Veterans Rink,,,Normal
 2026-2027,Ice Hockey,Girls,Varsity,2027-02-17,14:30,Braintree High School,Medfield Senior High School,Medfield Senior High School,Canton Ice House Canton Ice House,,,Normal
 2026-2027,Ice Hockey,Girls,Varsity,2027-02-17,16:00,Boston Latin Academy,Walpole High School,Boston Latin Academy,Shea Rink Quincy Shea Rink,,,Normal
@@ -2418,8 +2417,10 @@ school_year,sport,gender,level,date,time,team_1,team_2,home_team,location,winner
 2026-2027,Lacrosse,Boys,JV,2027-04-03,TBA,Natick High School,Winchester High School,Winchester High School,Winchester-Knowlton Turf,,,N
 2026-2027,Lacrosse,Boys,JV,2027-04-20,11:30,Framingham High School,Lowell High School,Lowell High School,Cawley Stadium Carvalho Field(outside stadium),,,N
 2026-2027,Lacrosse,Boys,JV,2027-04-27,16:30,Algonquin Regional High School - JV1,Natick High School,Algonquin Regional High School - JV1,Algonquin Regional High School Multi-Purpose (turf field),,,L
+2026-2027,Lacrosse,Boys,JV,2027-05-01,12:00,Brookline High School,Newton South High School,Newton South High School,Newton South High School Brandeis Turf Field,,,N
 2026-2027,Lacrosse,Boys,JV,2027-05-01,14:00,Algonquin Regional High School - JV1,Framingham High School,Framingham High School,Framingham High School Read Field,,,N
 2026-2027,Lacrosse,Boys,JV,2027-05-10,17:30,Pembroke High School,Weymouth High School,Pembroke High School,Pembroke High School Turf Field,,,N
+2026-2027,Lacrosse,Boys,JV,2027-05-15,13:00,Newton North High School,Newton South High School,Newton South High School,Newton South High School Brandeis Turf Field,,,N
 2026-2027,Lacrosse,Boys,JV,2027-05-22,17:30,Milton High School,Scituate High School,Milton High School,Milton High School Brooks Field Turf,,,N
 2026-2027,Lacrosse,Boys,JV,2027-05-26,17:30,Foxborough High School,Needham High School,Foxborough High School,Foxboro High School FHS - Sam Berns Field (Turf),,,N
 2026-2027,Lacrosse,Boys,Varsity,2027-03-14,TBA,Foxborough High School,Milton High School,Milton High School,Milton High School Brooks Field Turf,,,N
@@ -2428,12 +2429,15 @@ school_year,sport,gender,level,date,time,team_1,team_2,home_team,location,winner
 2026-2027,Lacrosse,Boys,Varsity,2027-04-20,10:00,Framingham High School,Lowell High School,Lowell High School,Cawley Stadium Carvalho Field(outside stadium),,,N
 2026-2027,Lacrosse,Boys,Varsity,2027-04-20,16:00,Duxbury High School,Wellesley High School,Duxbury High School,Duxbury High School Chandler Turf Field,,,N
 2026-2027,Lacrosse,Boys,Varsity,2027-04-27,18:00,Algonquin Regional High School,Natick High School,Algonquin Regional High School,Algonquin Regional High School Stadium Turf Field,,,L
+2026-2027,Lacrosse,Boys,Varsity,2027-05-01,13:30,Brookline High School,Newton South High School,Newton South High School,Newton South High School Stadium,,,N
 2026-2027,Lacrosse,Boys,Varsity,2027-05-01,14:00,Algonquin Regional High School,Framingham High School,Framingham High School,Fuller Middle School Field 1,,,N
 2026-2027,Lacrosse,Boys,Varsity,2027-05-10,16:00,Pembroke High School,Weymouth High School,Pembroke High School,Pembroke High School Turf Field,,,N
+2026-2027,Lacrosse,Boys,Varsity,2027-05-15,15:30,Newton North High School,Newton South High School,Newton South High School,Newton South High School Stadium,,,N
 2026-2027,Lacrosse,Boys,Varsity,2027-05-22,19:00,Milton High School,Scituate High School,Milton High School,Milton High School Brooks Field Turf,,,N
 2026-2027,Lacrosse,Boys,Varsity,2027-05-26,16:00,Foxborough High School,Needham High School,Foxborough High School,Foxboro High School FHS - Sam Berns Field (Turf),,,N
 2026-2027,Lacrosse,Girls,JV,2027-03-22,17:30,Milton High School,Westwood High School,Westwood High School,Westwood High School Multi-Purpose Field,,,S
 2026-2027,Lacrosse,Girls,JV,2027-03-25,20:00,Brookline High School,Watertown High School,Watertown High School,Watertown - Victory Field Turf,,,L
+2026-2027,Lacrosse,Girls,JV,2027-04-03,12:00,Brookline High School,Newton South High School,Newton South High School,Newton South High School Brandeis Turf Field,,,N
 2026-2027,Lacrosse,Girls,JV,2027-04-09,16:30,Newton South High School,Weymouth High School,Newton South High School,Newton South High School Brandeis Turf Field,,,N
 2026-2027,Lacrosse,Girls,JV,2027-04-16,17:30,Foxborough High School,Needham High School,Foxborough High School,Foxboro High School FHS - Sam Berns Field (Turf),,,N
 2026-2027,Lacrosse,Girls,JV,2027-04-16,TBA,Braintree High School,Canton High School,Braintree High School,Braintree High School Alumni Stadium,,,N
@@ -2452,6 +2456,7 @@ school_year,sport,gender,level,date,time,team_1,team_2,home_team,location,winner
 2026-2027,Lacrosse,Girls,Varsity,2027-03-22,16:00,Milton High School,Westwood High School,Westwood High School,Westwood High School Multi-Purpose Field,,,S
 2026-2027,Lacrosse,Girls,Varsity,2027-03-24,16:00,King Philip Regional High School,Needham High School,Needham High School,Needham - Memorial Field HS Turf,,,S
 2026-2027,Lacrosse,Girls,Varsity,2027-03-25,18:30,Brookline High School,Watertown High School,Watertown High School,Watertown - Victory Field Turf,,,L
+2026-2027,Lacrosse,Girls,Varsity,2027-04-03,13:30,Brookline High School,Newton South High School,Newton South High School,Newton South High School Football Stadium,,,N
 2026-2027,Lacrosse,Girls,Varsity,2027-04-09,18:00,Newton South High School,Weymouth High School,Newton South High School,Newton South High School Football Stadium,,,N
 2026-2027,Lacrosse,Girls,Varsity,2027-04-16,16:00,Foxborough High School,Needham High School,Foxborough High School,Foxboro High School FHS - Sam Berns Field (Turf),,,N
 2026-2027,Lacrosse,Girls,Varsity,2027-04-16,TBA,Braintree High School,Canton High School,Braintree High School,Braintree High School Alumni Stadium,,,N
@@ -2470,6 +2475,10 @@ school_year,sport,gender,level,date,time,team_1,team_2,home_team,location,winner
 2026-2027,Lacrosse,Girls,Varsity,2027-05-20,15:45,Braintree High School,Canton High School,Canton High School,Braintree High School Alumni Stadium,,,N
 2026-2027,Lacrosse,Girls,Varsity,2027-05-24,15:45,Braintree High School,Canton High School,Canton High School,Canton High School Turf WWII Vet Mem,,,N
 2026-2027,Lacrosse,Girls,Varsity,2027-05-27,16:30,Brookline High School,Winchester High School,Winchester High School,Winchester-Knowlton Turf,,,N
+2026-2027,Outdoor Track & Field,Boys,Varsity,2027-04-07,16:00,Braintree High School,Wellesley High School with 2 others,Wellesley High School with 2 others,Wellesley High School Stadium,,,L
+2026-2027,Outdoor Track & Field,Boys,Varsity,2027-04-07,16:00,Walpole High School,Wellesley High School with 2 others,Wellesley High School with 2 others,Wellesley High School Stadium,,,L
+2026-2027,Outdoor Track & Field,Boys,Varsity,2027-04-07,16:00,Walpole High School with 2 others,Wellesley High School,Wellesley High School,Wellesley High School Stadium,,,L
+2026-2027,Outdoor Track & Field,Boys,Varsity,2027-04-07,16:00,Wellesley High School with 2 others,Weymouth High School,Wellesley High School with 2 others,Wellesley High School Stadium,,,L
 2026-2027,Outdoor Track & Field,Boys,Varsity,2027-04-14,16:00,Braintree High School,Brookline High School with 2 others,Braintree High School,Braintree High School Alumni Stadium,,,L
 2026-2027,Outdoor Track & Field,Boys,Varsity,2027-04-14,16:00,Braintree High School with 2 others,Brookline High School,Braintree High School with 2 others,Braintree High School Alumni Stadium,,,L
 2026-2027,Outdoor Track & Field,Boys,Varsity,2027-04-14,16:00,Braintree High School with 2 others,Natick High School,Braintree High School with 2 others,Braintree High School Alumni Stadium,,,L
@@ -2480,6 +2489,24 @@ school_year,sport,gender,level,date,time,team_1,team_2,home_team,location,winner
 2026-2027,Outdoor Track & Field,Boys,Varsity,2027-04-28,16:00,Milton High School,Natick High School with 1 others,Natick High School with 1 others,Natick High School Memorial Stadium,,,L
 2026-2027,Outdoor Track & Field,Boys,Varsity,2027-04-28,16:00,Milton High School with 1 others,Natick High School,Natick High School,Natick High School Memorial Stadium,,,L
 2026-2027,Outdoor Track & Field,Boys,Varsity,2027-04-28,16:00,Natick High School with 1 others,Walpole High School,Natick High School with 1 others,Natick High School Memorial Stadium,,,L
+2026-2027,Outdoor Track & Field,Boys,Varsity,2027-05-05,16:00,Braintree High School,Needham High School with 2 others,Needham High School with 2 others,Needham-Defazio Complex Track,,,L
+2026-2027,Outdoor Track & Field,Boys,Varsity,2027-05-05,16:00,Milton High School,Needham High School with 2 others,Needham High School with 2 others,Needham-Defazio Complex Track,,,L
+2026-2027,Outdoor Track & Field,Boys,Varsity,2027-05-05,16:00,Needham High School,Weymouth High School with 2 others,Needham High School,Needham-Defazio Complex Track,,,L
+2026-2027,Outdoor Track & Field,Boys,Varsity,2027-05-05,16:00,Needham High School with 2 others,Weymouth High School,Needham High School with 2 others,Needham-Defazio Complex Track,,,L
+2026-2027,Outdoor Track & Field,Boys,Varsity,2027-05-12,16:00,Braintree High School,Needham High School with 8 others,Needham High School with 8 others,Needham-Defazio Complex Track,,,L
+2026-2027,Outdoor Track & Field,Boys,Varsity,2027-05-12,16:00,Braintree High School with 8 others,Needham High School,Needham High School,Needham-Defazio Complex Track,,,L
+2026-2027,Outdoor Track & Field,Boys,Varsity,2027-05-12,16:00,Brookline High School,Needham High School with 8 others,Needham High School with 8 others,Needham-Defazio Complex Track,,,L
+2026-2027,Outdoor Track & Field,Boys,Varsity,2027-05-12,16:00,Framingham High School,Needham High School with 8 others,Needham High School with 8 others,Needham-Defazio Complex Track,,,L
+2026-2027,Outdoor Track & Field,Boys,Varsity,2027-05-12,16:00,Milton High School,Needham High School with 8 others,Needham High School with 8 others,Needham-Defazio Complex Track,,,L
+2026-2027,Outdoor Track & Field,Boys,Varsity,2027-05-12,16:00,Natick High School,Needham High School with 8 others,Needham High School with 8 others,Needham-Defazio Complex Track,,,L
+2026-2027,Outdoor Track & Field,Boys,Varsity,2027-05-12,16:00,Needham High School with 8 others,Newton North High School,Needham High School with 8 others,Needham-Defazio Complex Track,,,L
+2026-2027,Outdoor Track & Field,Boys,Varsity,2027-05-12,16:00,Needham High School with 8 others,Walpole High School,Needham High School with 8 others,Needham-Defazio Complex Track,,,L
+2026-2027,Outdoor Track & Field,Boys,Varsity,2027-05-12,16:00,Needham High School with 8 others,Wellesley High School,Needham High School with 8 others,Needham-Defazio Complex Track,,,L
+2026-2027,Outdoor Track & Field,Boys,Varsity,2027-05-12,16:00,Needham High School with 8 others,Weymouth High School,Needham High School with 8 others,Needham-Defazio Complex Track,,,L
+2026-2027,Outdoor Track & Field,Girls,Varsity,2027-04-07,16:00,Braintree High School,Wellesley High School with 2 others,Wellesley High School with 2 others,Wellesley High School Stadium,,,L
+2026-2027,Outdoor Track & Field,Girls,Varsity,2027-04-07,16:00,Walpole High School,Wellesley High School with 2 others,Wellesley High School with 2 others,Wellesley High School Stadium,,,L
+2026-2027,Outdoor Track & Field,Girls,Varsity,2027-04-07,16:00,Walpole High School with 2 others,Wellesley High School,Wellesley High School,Wellesley High School Stadium,,,L
+2026-2027,Outdoor Track & Field,Girls,Varsity,2027-04-07,16:00,Wellesley High School with 2 others,Weymouth High School,Wellesley High School with 2 others,Wellesley High School Stadium,,,L
 2026-2027,Outdoor Track & Field,Girls,Varsity,2027-04-14,16:00,Braintree High School,Brookline High School with 2 others,Braintree High School,Braintree High School Alumni Stadium,,,L
 2026-2027,Outdoor Track & Field,Girls,Varsity,2027-04-14,16:00,Braintree High School with 2 others,Brookline High School,Braintree High School with 2 others,Braintree High School Alumni Stadium,,,L
 2026-2027,Outdoor Track & Field,Girls,Varsity,2027-04-14,16:00,Braintree High School with 2 others,Natick High School,Braintree High School with 2 others,Braintree High School Alumni Stadium,,,L
@@ -2491,6 +2518,20 @@ school_year,sport,gender,level,date,time,team_1,team_2,home_team,location,winner
 2026-2027,Outdoor Track & Field,Girls,Varsity,2027-04-28,16:00,Milton High School,Natick High School with 1 others,Natick High School with 1 others,Natick High School Memorial Stadium,,,L
 2026-2027,Outdoor Track & Field,Girls,Varsity,2027-04-28,16:00,Milton High School with 1 others,Natick High School,Natick High School,Natick High School Memorial Stadium,,,L
 2026-2027,Outdoor Track & Field,Girls,Varsity,2027-04-28,16:00,Natick High School with 1 others,Walpole High School,Natick High School with 1 others,Natick High School Memorial Stadium,,,L
+2026-2027,Outdoor Track & Field,Girls,Varsity,2027-05-05,16:00,Braintree High School,Needham High School with 2 others,Needham High School with 2 others,Needham-Defazio Complex Track,,,L
+2026-2027,Outdoor Track & Field,Girls,Varsity,2027-05-05,16:00,Milton High School,Needham High School with 2 others,Needham High School with 2 others,Needham-Defazio Complex Track,,,L
+2026-2027,Outdoor Track & Field,Girls,Varsity,2027-05-05,16:00,Needham High School,Weymouth High School with 2 others,Needham High School,Needham-Defazio Complex Track,,,L
+2026-2027,Outdoor Track & Field,Girls,Varsity,2027-05-05,16:00,Needham High School with 2 others,Weymouth High School,Needham High School with 2 others,Needham-Defazio Complex Track,,,L
+2026-2027,Outdoor Track & Field,Girls,Varsity,2027-05-12,16:00,Braintree High School,Needham High School with 8 others,Needham High School with 8 others,Needham-Defazio Complex Track,,,L
+2026-2027,Outdoor Track & Field,Girls,Varsity,2027-05-12,16:00,Braintree High School with 8 others,Needham High School,Needham High School,Needham-Defazio Complex Track,,,L
+2026-2027,Outdoor Track & Field,Girls,Varsity,2027-05-12,16:00,Brookline High School,Needham High School with 8 others,Needham High School with 8 others,Needham-Defazio Complex Track,,,L
+2026-2027,Outdoor Track & Field,Girls,Varsity,2027-05-12,16:00,Framingham High School,Needham High School with 8 others,Needham High School with 8 others,Needham-Defazio Complex Track,,,L
+2026-2027,Outdoor Track & Field,Girls,Varsity,2027-05-12,16:00,Milton High School,Needham High School with 8 others,Needham High School with 8 others,Needham-Defazio Complex Track,,,L
+2026-2027,Outdoor Track & Field,Girls,Varsity,2027-05-12,16:00,Natick High School,Needham High School with 8 others,Needham High School with 8 others,Needham-Defazio Complex Track,,,L
+2026-2027,Outdoor Track & Field,Girls,Varsity,2027-05-12,16:00,Needham High School with 8 others,Newton North High School,Needham High School with 8 others,Needham-Defazio Complex Track,,,L
+2026-2027,Outdoor Track & Field,Girls,Varsity,2027-05-12,16:00,Needham High School with 8 others,Walpole High School,Needham High School with 8 others,Needham-Defazio Complex Track,,,L
+2026-2027,Outdoor Track & Field,Girls,Varsity,2027-05-12,16:00,Needham High School with 8 others,Wellesley High School,Needham High School with 8 others,Needham-Defazio Complex Track,,,L
+2026-2027,Outdoor Track & Field,Girls,Varsity,2027-05-12,16:00,Needham High School with 8 others,Weymouth High School,Needham High School with 8 others,Needham-Defazio Complex Track,,,L
 2026-2027,Ski,Boys,Varsity,2026-12-15,TBA,TBA,Wellesley High School,Wellesley High School,Wellesley High School Ski Ward,,,Canceled
 2026-2027,Ski,Boys,Varsity,2026-12-16,TBA,TBA,Wellesley High School,Wellesley High School,Wellesley High School Weston Ski Track,,,L
 2026-2027,Ski,Boys,Varsity,2027-01-12,18:00,@ TBA,Wellesley High School,@ TBA,Ski Ward Ski Ward Ski Area,,,Normal
@@ -3484,8 +3525,8 @@ school_year,sport,gender,level,date,time,team_1,team_2,home_team,location,winner
 2026-2027,Squash,Girls,Varsity,2027-02-08,16:30,@ TBA,Brookline High School,@ TBA,Not Listed,,,L
 2026-2027,Swimming & Diving,Boys,Varsity,2026-12-11,16:00,Needham High School,Xaverian Brothers High School,Xaverian Brothers High School,Xaverian Brothers High School Dedham Pool,Needham High School,126-59,N
 2026-2027,Swimming & Diving,Boys,Varsity,2026-12-11,16:30,Belmont High School,Newton North High School,Newton North High School,Newton North High School Swimming Pool,Belmont High School,92-80,L
-2026-2027,Swimming & Diving,Boys,Varsity,2026-12-15,16:15,Newton North High School,Newton South High School,Newton North High School,Newton North High School Swimming Pool,,,L
-2026-2027,Swimming & Diving,Boys,Varsity,2026-12-16,16:00,Natick High School,Saint John's High School,Saint John's High School,Clark University Kneller Center,,,N
+2026-2027,Swimming & Diving,Boys,Varsity,2026-12-15,16:15,Newton North High School,Newton South High School,Newton North High School,Newton North High School Swimming Pool,Newton South High School,28-64,L
+2026-2027,Swimming & Diving,Boys,Varsity,2026-12-16,16:00,Natick High School,Saint John's High School,Saint John's High School,Clark University Kneller Center,Natick High School,98-77,N
 2026-2027,Swimming & Diving,Boys,Varsity,2026-12-18,16:00,Brookline High School,Lexington High School,Brookline High School,Brookline Pool - Kirrane Aquatics Center Kirrane Aquatics Center - Brookline High School,,,L
 2026-2027,Swimming & Diving,Boys,Varsity,2026-12-18,16:30,Belmont High School,Wellesley High School,Belmont High School,Belmont (MA) High School Higginbottom Pool,,,L
 2026-2027,Swimming & Diving,Boys,Varsity,2026-12-18,16:30,Boston College High School,Needham High School,Needham High School,Babson College Morse Swimming Pool,,,L
@@ -3509,6 +3550,7 @@ school_year,sport,gender,level,date,time,team_1,team_2,home_team,location,winner
 2026-2027,Swimming & Diving,Boys,Varsity,2027-01-19,18:00,Needham High School,Wellesley High School,Wellesley High School,Boston Sports Institute Boston Sports Instititute,,,L
 2026-2027,Swimming & Diving,Boys,Varsity,2027-01-22,15:45,Catholic Memorial Middle/High School,Natick High School,Catholic Memorial Middle/High School,Hyde Park YMCA Swimming Pool,,,L
 2026-2027,Swimming & Diving,Boys,Varsity,2027-01-22,16:30,Belmont High School,Brookline High School,Belmont High School,Belmont (MA) High School Higginbottom Pool,,,N
+2026-2027,Swimming & Diving,Boys,Varsity,2027-01-23,16:30,Framingham High School,Natick High School,Framingham High School,Wayland Community Pool Wayland Community Pool,,,L
 2026-2027,Swimming & Diving,Boys,Varsity,2027-01-26,14:30,Brookline High School,TBA,Brookline High School,Brookline Pool - Kirrane Aquatics Center Kirrane Aquatics Center - Brookline High School,,,L
 2026-2027,Swimming & Diving,Boys,Varsity,2027-01-26,TBA,@ TBA,Newton North High School,@ TBA,TBA,,,L
 2026-2027,Swimming & Diving,Boys,Varsity,2027-01-27,TBA,@ TBA,Newton North High School,@ TBA,TBA,,,L
@@ -4083,7 +4125,7 @@ school_year,sport,gender,level,date,time,team_1,team_2,home_team,location,winner
 2026-2027,Wrestling,Boys,Varsity,2027-01-09,08:30,Braintree High School,Canton High School with 13 others,Canton High School with 13 others,Canton High School Masciarelli Gymnasium,,,T
 2026-2027,Wrestling,Boys,Varsity,2027-01-09,08:30,Canton High School with 13 others,Milton High School,Canton High School with 13 others,Canton High School Masciarelli Gymnasium,,,T
 2026-2027,Wrestling,Boys,Varsity,2027-01-09,09:00,Holyoke High School with 7 others,Walpole High School,Walpole High School,Walpole High School Fieldhouse,,,N
-2026-2027,Wrestling,Boys,Varsity,2027-01-09,09:00,Lowell High School,Weymouth High School,Weymouth High School,Weymouth High School Gymnasium,,,L
+2026-2027,Wrestling,Boys,Varsity,2027-01-09,09:00,Lowell High School with 1 others,Weymouth High School,Weymouth High School,Weymouth High School Gymnasium,,,L
 2026-2027,Wrestling,Boys,Varsity,2027-01-09,09:30,Brockton High School with 1 others,Weymouth High School,Weymouth High School,Weymouth HS # 1 Weymouth HS # 1,,,L
 2026-2027,Wrestling,Boys,Varsity,2027-01-09,11:00,Needham High School,Noble and Greenough School with 3 others,Noble and Greenough School with 3 others,Noble and Greenough School TBA,,,L
 2026-2027,Wrestling,Boys,Varsity,2027-01-10,TBA,@ TBA,Brookline High School,@ TBA,Not Listed,,,N
@@ -4102,6 +4144,7 @@ school_year,sport,gender,level,date,time,team_1,team_2,home_team,location,winner
 2026-2027,Wrestling,Boys,Varsity,2027-01-16,10:00,Milton High School,Oliver Ames High School with 2 others,Oliver Ames High School with 2 others,Oliver Ames High School Nixon Gym,,,N
 2026-2027,Wrestling,Boys,Varsity,2027-01-16,TBA,@ TBA,Newton North High School,@ TBA,Woburn HS Attleboro HS Gym,,,Normal
 2026-2027,Wrestling,Boys,Varsity,2027-01-16,TBA,Brookline High School,TBA,Brookline High School,Brookline High School Schluntz Gym,,,L
+2026-2027,Wrestling,Boys,Varsity,2027-01-16,TBA,King Philip Regional High School with 3 others,Walpole High School,King Philip Regional High School with 3 others,King Philip Regional HS Gym,,,N
 2026-2027,Wrestling,Boys,Varsity,2027-01-20,16:00,Braintree High School,Milton High School,Milton High School,Milton High School Copeland Field House,,,L
 2026-2027,Wrestling,Boys,Varsity,2027-01-20,18:00,Brookline High School,Framingham High School,Framingham High School,Framingham High School Gym,,,L
 2026-2027,Wrestling,Boys,Varsity,2027-01-20,18:00,Natick High School,Wellesley High School,Wellesley High School,Wellesley High School Gym,,,Normal
